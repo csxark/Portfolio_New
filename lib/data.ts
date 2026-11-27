@@ -78,13 +78,14 @@ export const projects: Project[] = [
 ];
 
 export const toolkit: ToolkitCategory[] = [
-  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'] },
-  { title: 'Backend', items: ['Node.js', 'PostgreSQL', 'Prisma', 'Supabase', 'TODO: Add APIs/frameworks used'] },
-  { title: 'Databases', items: ['PostgreSQL', 'Supabase', 'TODO: Add others if applicable'] },
-  { title: 'AI / ML', items: ['LangChain', 'LangGraph', 'Gemini API', 'Python', 'TODO: Add model/tooling details'] },
-  { title: 'DevOps / Cloud', items: ['Vercel', 'GitHub Actions (TODO: confirm)', 'TODO: Add deployment platforms used'] },
-  { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'C'] },
-  { title: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'npm', 'TODO: Add testing/design tools'] },
+  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Framer Motion', 'Tailwind CSS'] },
+  { title: 'Backend', items: ['Node.js', 'Supabase', 'Prisma', 'Drizzle', 'PostgreSQL'] },
+  { title: 'Databases', items: ['PostgreSQL', 'Pinecone', 'Neo4j'] },
+  { title: 'AI / ML', items: ['LangChain', 'LangGraph', 'TensorFlow', 'Neo4j'] },
+  { title: 'DevOps / Cloud', items: ['Vercel', 'Docker', 'Git', 'GitHub'] },
+  { title: 'Languages', items: ['JavaScript', 'Python', 'TypeScript', 'C'] },
+  { title: 'Data & Analytics', items: ['Power BI', 'NumPy', 'Pandas', 'Matplotlib', 'scikit-learn', 'Google Colab'] },
+  { title: 'Tools', items: ['VS Code', 'npm'] },
 ];
 
 export const experience: ExperienceItem[] = [

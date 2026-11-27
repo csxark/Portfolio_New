@@ -27,9 +27,9 @@
   --accent: #ff8a3d;
   --accent-hover: #ffb07a;
   --accent-soft: rgba(255, 138, 61, 0.14);
-  --bg-glow-1: rgba(148, 64, 24, 0.18);
-  --bg-glow-2: rgba(122, 46, 34, 0.14);
-  --bg-glow-3: rgba(86, 74, 38, 0.11);
+  --bg-glow-1: rgba(255, 127, 42, 0.16);
+  --bg-glow-2: rgba(32, 60, 75, 0.18);
+  --bg-glow-3: rgba(255, 127, 42, 0.1);
   --bg-overlay: rgba(5, 5, 5, 0.42);
   --shader-opacity: 1;
   --nav-bg: rgba(7, 7, 7, 0.72);
@@ -56,9 +56,9 @@
   --accent: #ff8a3d;
   --accent-hover: #ffb07a;
   --accent-soft: rgba(255, 138, 61, 0.14);
-  --bg-glow-1: rgba(148, 64, 24, 0.18);
-  --bg-glow-2: rgba(122, 46, 34, 0.14);
-  --bg-glow-3: rgba(86, 74, 38, 0.11);
+  --bg-glow-1: rgba(255, 127, 42, 0.16);
+  --bg-glow-2: rgba(32, 60, 75, 0.18);
+  --bg-glow-3: rgba(255, 127, 42, 0.1);
   --bg-overlay: rgba(5, 5, 5, 0.42);
   --shader-opacity: 1;
   --nav-bg: rgba(7, 7, 7, 0.72);
@@ -67,28 +67,28 @@
 }
 
 :root[data-theme='light'] {
-  --bg-base: #EAF2F8;
-  --bg: #EAF2F8;
-  --bg-elevated: #FFFFFF;
-  --bg-subtle: #F0F5FA;
-  --bg-secondary: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-subtle: rgba(20, 20, 20, 0.035);
-  --text-primary: #171D27;
-  --text-secondary: #526174;
-  --text-muted: #738195;
-  --border: #DCE4ED;
-  --border-strong: #C9D5E2;
-  --accent: #287FB8;
-  --accent-hover: #176B9F;
-  --accent-soft: #EAF4FB;
-  --bg-glow-1: rgba(25, 118, 210, 0.2);
-  --bg-glow-2: rgba(49, 86, 200, 0.16);
-  --bg-glow-3: rgba(0, 165, 200, 0.14);
-  --bg-overlay: rgba(248, 250, 252, 0.03);
+  --bg-base: #E9EBEF;
+  --bg: #E9EBEF;
+  --bg-elevated: #F4F5F7;
+  --bg-subtle: #E1E4E9;
+  --bg-secondary: #F4F5F7;
+  --surface: #F4F5F7;
+  --surface-subtle: rgba(32, 60, 75, 0.06);
+  --text-primary: #000000;
+  --text-secondary: #203C4B;
+  --text-muted: #536773;
+  --border: #CDD3D9;
+  --border-strong: #AEB9C1;
+  --accent: #FF7F2A;
+  --accent-hover: #E96D1B;
+  --accent-soft: #FFE2CF;
+  --bg-glow-1: rgba(255, 127, 42, 0.16);
+  --bg-glow-2: rgba(32, 60, 75, 0.12);
+  --bg-glow-3: rgba(255, 127, 42, 0.08);
+  --bg-overlay: rgba(233, 235, 239, 0.03);
   --shader-opacity: 1;
-  --nav-bg: rgba(248, 250, 252, 0.94);
-  --nav-border: #C9D5E2;
+  --nav-bg: rgba(233, 235, 239, 0.94);
+  --nav-border: #AEB9C1;
   color-scheme: light;
 }
 
