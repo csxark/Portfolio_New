@@ -284,7 +284,7 @@ export default function Toolkit() {
 
               <aside
                 aria-label="Technology stack"
-                className="relative isolate overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5 md:sticky md:top-24 md:self-start lg:p-6"
+                className="relative isolate md:sticky md:top-24 md:self-start"
               >
                 <div
                   aria-hidden="true"
