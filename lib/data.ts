@@ -158,13 +158,6 @@ export const openSource: OpenSourceItem[] = [
     url: '/Awards',
     type: 'contribution',
   },
-  {
-    id: 'oss-todo',
-    title: 'TODO: Add specific merged PRs or repositories',
-    period: 'TODO',
-    description: 'Add links to notable pull requests, issues, or repositories. Placeholder kept intentionally.',
-    type: 'contribution',
-  },
 ];
 
 export const currentlyBuilding: BuildingItem[] = [
