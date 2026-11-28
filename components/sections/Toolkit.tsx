@@ -258,7 +258,7 @@ export default function Toolkit() {
                       className="grid gap-4 border-b border-[var(--border)] py-6 md:grid-cols-[minmax(6.5rem,0.75fr)_minmax(0,1.25fr)] md:gap-5 md:py-7"
                     >
                       <div className="flex flex-col gap-1">
-                        <span className="meta-text tabular-nums text-[var(--text-muted)]">
+                        <span className="meta-text tabular-nums text-[var(--accent)]">
                           {number}
                         </span>
                         <h3
@@ -284,7 +284,7 @@ export default function Toolkit() {
 
               <aside
                 aria-label="Technology stack"
-                className="relative isolate overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5 lg:p-6"
+                className="relative isolate overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5 md:sticky md:top-24 md:self-start lg:p-6"
               >
                 <div
                   aria-hidden="true"
