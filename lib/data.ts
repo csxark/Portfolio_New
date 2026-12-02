@@ -196,22 +196,26 @@ export const contactLinks = [
 export const whyWorkWithMe: WhyWorkItem[] = [
   {
     id: 'clarity',
-    statement: 'I build web apps and developer tools with clarity and maintainability in mind.',
-    detail: 'From algorithm visualizers to full-stack dashboards, code is written to be read and extended by others.',
+    statement: 'I build for clarity, maintainability, and reliability.',
+    detail:
+      'I prefer readable code, thoughtful architecture, and well-defined interfaces. Whether building a full-stack application or a developer tool, I focus on making systems understandable, testable, and easier to extend.',
   },
   {
     id: 'practical-ai',
-    statement: 'I apply practical AI features to real product workflows.',
-    detail: 'Multi-modal support prototypes and data pipelines that use Gemini and LangChain in production-style flows.',
-  },
-  {
-    id: 'open-source',
-    statement: 'I collaborate in open source through structured programs.',
-    detail: 'Contributed during GirlScript Summer of Code 2025 and served as a project admin in EliteCoders Winter of Code 2026.',
+    statement: 'I use AI where it solves real problems.',
+    detail:
+      'I explore LLMs, RAG pipelines, and agentic workflows to build useful product experiences. I care about retrieval quality, reliable outputs, latency, cost, and appropriate guardrails—not simply adding AI for the sake of it.',
   },
   {
     id: 'iterative',
-    statement: 'I learn by shipping and iterating on real projects.',
-    detail: 'Undergraduate coursework and self-directed work feed directly into the tools I ship.',
+    statement: 'I learn by building, testing, and iterating.',
+    detail:
+      'I turn ideas and technical concepts into working projects, then improve them through experimentation, debugging, evaluation, and performance testing. I believe practical implementation is an important part of becoming a better engineer.',
+  },
+  {
+    id: 'open-source',
+    statement: 'I collaborate openly and take ownership.',
+    detail:
+      'Open-source contributions and technical communities have shaped how I work. Through programs like GirlScript Summer of Code 2025 and EliteCoders Winter of Code 2026, I have contributed to projects, taken on maintenance responsibilities, and learned to work with collaborative engineering teams.',
   },
 ];
