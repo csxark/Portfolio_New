@@ -180,7 +180,7 @@ export const currentlyBuilding: BuildingItem[] = [
     title: 'DevBlocks — GitHub README Components & Developer Profile Builder',
     status: 'Currently Building',
     description: 'Component-driven toolkit for rich GitHub READMEs and developer profiles: shared core, component registry, React component library, SVG rendering engine, CLI tooling, and optional GitHub data integration.',
-    stack: ['TypeScript', 'React', 'Node.js', 'Vite', 'TanStack Start', 'satori', 'Vitest', 'Playwright'],
+    stack: ['TypeScript', 'React', 'Node.js', 'Vite', 'satori', 'Vitest', 'Playwright'],
     url: 'https://github.com/csxark/DevBlocks',
   },
 ];
