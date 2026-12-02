@@ -33,7 +33,7 @@ export default function WhyWorkWithMe() {
                       {number} /
                     </span>
                     <div className="min-w-0">
-                      <RevealText text={item.statement} as="h3" className="statement-xl" />
+                      <RevealText text={item.statement} as="h3" className="statement-lg" />
                       {item.detail ? (
                         <p className="mt-3 max-w-2xl text-[0.9375rem] leading-[1.7] text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
                           {item.detail}

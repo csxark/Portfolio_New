@@ -2,6 +2,7 @@
 
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
+import { ArrowUpRight } from 'lucide-react';
 import { currentlyBuilding } from '@/lib/data';
 
 export default function CurrentlyBuilding() {
@@ -61,14 +62,26 @@ export default function CurrentlyBuilding() {
                   <div>
                     <dt className="meta-text uppercase tracking-[0.12em]">Technologies</dt>
                     <dd className="mt-1 leading-[1.6] text-[var(--text-muted)]">
-                      Not listed yet
+                      {item.stack?.length ? item.stack.join(', ') : 'Not listed yet'}
                     </dd>
                   </div>
                   <div>
                     <dt className="meta-text uppercase tracking-[0.12em]">Link</dt>
-                    <dd className="mt-1 leading-[1.6] text-[var(--text-muted)]">
-                      Not available
-                    </dd>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 leading-[1.6] text-[var(--text-primary)] editorial-link inline-flex items-center gap-1.5"
+                      >
+                        View repository
+                        <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
+                      </a>
+                    ) : (
+                      <dd className="mt-1 leading-[1.6] text-[var(--text-muted)]">
+                        Not available
+                      </dd>
+                    )}
                   </div>
                 </dl>
               </Reveal>

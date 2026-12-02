@@ -37,43 +37,49 @@ export const navItems: NavItem[] = [
 
 export const projects: Project[] = [
   {
-    id: 'algoviz',
-    title: 'AlgoViz',
-    year: '2025',
-    category: 'Developer tool',
-    description: 'A browser-based visualizer for algorithms and data-structure operations, built to make step-by-step execution easier to inspect.',
-    stack: ['React', 'Tailwind CSS', 'Framer Motion'],
-    githubUrl: 'https://github.com/csxark/AlgoViz',
-    liveUrl: 'https://algo-viz-nine.vercel.app/',
+    id: 'dosha-predictor-ai',
+    title: 'Ayurvedic Dosha Predictor AI',
+    year: '2026',
+    category: 'Machine Learning / Artificial Intelligence',
+    description:
+      'A machine-learning workflow for Ayurvedic Dosha classification predicting Vata, Pitta, and Kapha constitutions from structured assessment data. Covers dataset preprocessing, exploratory data analysis, feature analysis, model training, and comparative evaluation of classification algorithms, including CatBoost and XGBoost experimentation.',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'XGBoost', 'Tailwind CSS', 'Vite', 'Framer Motion', 'Recharts', 'Appwrite', 'Vercel', 'Railway'],
+    githubUrl: 'https://github.com/csxark/Dosha-Predictor',
+    liveUrl: 'https://doshapredictor.vercel.app/',
     featured: true,
   },
   {
-    id: 'hopeflow',
-    title: 'HopeFlow',
-    year: '2025',
-    category: 'Web application',
-    description: 'A multi-modal support platform prototype combining text and voice interactions with AI-assisted responses.',
-    stack: ['React', 'Supabase', 'Gemini API', 'Tailwind CSS'],
-    githubUrl: 'https://github.com/csxark/HopeFlow',
-    liveUrl: 'https://hope-flow.vercel.app/',
+    id: 'vedicwell',
+    title: 'VedicWell — AI-Powered Ayurvedic Wellness Platform',
+    year: '2026',
+    category: 'Generative AI / Full Stack / RAG',
+    description:
+      'An AI-powered Ayurvedic wellness platform that pairs Dosha assessment with context-aware conversational assistance grounded in each user\u2019s Dosha profile, rather than relying on generic LLM responses.',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'Supabase', 'Tailwind CSS', 'Vite', 'XGBoost', 'Google Gemini', 'Railway', 'shadcn/ui', 'Framer Motion'],
+    githubUrl: 'https://github.com/csxark/VedicWell',
+    liveUrl: 'https://pbl-project-umber.vercel.app/',
   },
   {
-    id: 'finlo',
-    title: 'Finlo',
+    id: 'algoviz',
+    title: 'AlgoViz',
     year: '2025',
-    category: 'Dashboard',
-    description: 'A personal finance dashboard for tracking expenses, budgets, and spending patterns with charts.',
-    stack: ['React', 'Tailwind CSS', 'Supabase', 'Chart.js'],
-    githubUrl: 'https://github.com/csxark/Finlo',
-    liveUrl: 'https://finlo-theta.vercel.app/',
+    category: 'Developer Tools / Computer Science Education',
+    description:
+      'An interactive algorithm visualization platform that steps through data-structure and algorithm execution, with play/pause, rewind, step-frame control, and adjustable playback speed (0.5x\u201320x) across 16+ visualizations.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Web Audio API'],
+    githubUrl: 'https://github.com/csxark/AlgoViz',
+    liveUrl: 'https://algo-viz-nine.vercel.app/',
   },
   {
-    id: 'project-todo',
-    title: 'TODO: Add another project',
-    year: 'TODO',
-    category: 'TODO',
-    description: 'TODO: Add a project with concrete scope, stack, and links. Placeholder kept intentionally; no fabricated details.',
-    stack: ['TODO'],
+    id: 'cryptoviz',
+    title: 'CryptoViz — Interactive Cryptography & Cybersecurity Platform',
+    year: '2026',
+    category: 'Cybersecurity / Open Source / Developer Education',
+    description:
+      'An open-source cryptography education platform organizing 218 registered algorithms\u2014classical, symmetric, asymmetric, and hash\u2014with step-by-step visual trace execution in browser Web Workers, plus an MDX docs module and curated resources library.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Framer Motion', 'Zustand', 'WebCrypto API', '@noble/hashes', '@noble/curves', 'next-mdx-remote', 'Pagefind'],
+    githubUrl: 'https://github.com/csxark/CryptoViz',
+    liveUrl: 'https://crypto-viz-liart.vercel.app/',
   },
 ];
 
@@ -158,14 +164,24 @@ export const openSource: OpenSourceItem[] = [
     url: '/Awards',
     type: 'contribution',
   },
+  {
+    id: 'devblocks',
+    title: 'DevBlocks — GitHub README Components & Developer Profile Builder',
+    period: 'Currently Building',
+    description: 'Component-driven toolkit for rich GitHub READMEs and developer profiles: shared core, component registry, React component library, SVG rendering engine, CLI tooling, and optional GitHub data integration.',
+    url: 'https://github.com/csxark/DevBlocks',
+    type: 'project-admin',
+  },
 ];
 
 export const currentlyBuilding: BuildingItem[] = [
   {
-    id: 'build-1',
-    title: 'TODO: Current project',
-    status: 'In progress',
-    description: 'Add a short, factual note about what you are building now (scope + stack). No placeholder shipped as a claim.',
+    id: 'devblocks',
+    title: 'DevBlocks — GitHub README Components & Developer Profile Builder',
+    status: 'Currently Building',
+    description: 'Component-driven toolkit for rich GitHub READMEs and developer profiles: shared core, component registry, React component library, SVG rendering engine, CLI tooling, and optional GitHub data integration.',
+    stack: ['TypeScript', 'React', 'Node.js', 'Vite', 'TanStack Start', 'satori', 'Vitest', 'Playwright'],
+    url: 'https://github.com/csxark/DevBlocks',
   },
 ];
 
