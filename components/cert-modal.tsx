@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { X, Calendar } from 'lucide-react';
+import { X, Calendar, Award, Trophy } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 
@@ -80,6 +80,15 @@ export default function CertModal({ open, onClose, achievement }: CertModalProps
 
   if (!achievement) return null;
 
+  const isAward = achievement.type === 'award';
+  const Icon = isAward ? Award : Trophy;
+  const border = isAward ? 'border-[var(--accent)]/50' : 'border-[var(--border-strong)]/50';
+  const bg = isAward ? 'bg-[var(--accent-soft)]/40' : 'bg-[var(--surface)]';
+  const text = isAward ? 'text-[var(--accent)]' : 'text-[var(--text-primary)]';
+  const chip = isAward
+    ? 'border-[var(--accent)]/60 bg-[var(--accent-soft)]/60 text-[var(--accent)]'
+    : 'border-[var(--border)]/60 bg-[var(--surface-subtle)] text-[var(--text-secondary)]';
+
   return (
     <AnimatePresence>
       {open ? (
@@ -96,7 +105,7 @@ export default function CertModal({ open, onClose, achievement }: CertModalProps
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.2 }}
-            className="absolute inset-0 bg-[color:color-mix(in_srgb,var(--text-primary)_18%,transparent)] backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[color:color-mix(in_srgb,var(--text-primary)_25%,transparent)] backdrop-blur-[4px] -z-10"
             onClick={onClose}
             aria-hidden
           />
@@ -105,27 +114,33 @@ export default function CertModal({ open, onClose, achievement }: CertModalProps
             animate={reduce ? undefined : { opacity: 1, scale: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: reduce ? 0 : 0.25, ease: [0.25, 1, 0.5, 1] }}
-            className="relative z-10 w-full max-w-4xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]"
+            className="relative z-10 w-full max-w-5xl border border-[var(--border)]/70 bg-[var(--surface)]/95 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] p-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)]/50 p-6">
               <div>
-                <p className="meta-text uppercase tracking-[0.12em] text-[var(--text-muted)]">{achievement.type}</p>
-                <h3 className="mt-1.5 text-[1.0625rem] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">{achievement.title}</h3>
+                <div className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-tight uppercase transition-colors mb-2 ${chip}`}>
+                  <Icon size={11} strokeWidth={1.5} aria-hidden />
+                  {achievement.type}
+                </div>
+                <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">{achievement.title}</h3>
               </div>
-              <button type="button" onClick={onClose} aria-label="Close dialog" className="inline-flex items-center justify-center border border-[var(--border)] p-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]">
+              <button type="button" onClick={onClose} aria-label="Close dialog" className="inline-flex items-center justify-center border border-[var(--border)] p-2 rounded-md text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]">
                 <X size={16} strokeWidth={1.5} aria-hidden />
               </button>
             </div>
-            <div className="grid gap-6 p-5 md:grid-cols-2">
-              <div className="relative aspect-[4/3] border border-[var(--border)] bg-[var(--surface-subtle)]">
-                <Image src={achievement.image_url} alt={achievement.title} fill className="object-contain p-3" sizes="(min-width: 768px) 45vw, 100vw" />
+            <div className="grid gap-6 p-6 md:grid-cols-2">
+              <div className="relative aspect-[4/3] border border-[var(--border)]/60 bg-[var(--surface-subtle)]/50 overflow-hidden rounded-xl">
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--bg-base)]/40" />
+                <Image src={achievement.image_url} alt={achievement.title} fill className="object-cover p-1 transition-transform duration-700 hover:scale-105" sizes="(min-width: 768px) 45vw, 100vw" />
               </div>
               <div className="flex flex-col">
                 <p className="text-[0.9375rem] leading-[1.75] text-[var(--text-primary)] whitespace-pre-line">{achievement.description}</p>
-                <p className="mt-6 inline-flex items-center gap-2 meta-text">
-                  <Calendar size={14} strokeWidth={1.5} aria-hidden />
-                  {new Date(achievement.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                </p>
+                <div className="mt-6 pt-6 border-t border-[var(--border)]/50">
+                  <p className="inline-flex items-center gap-2 meta-text text-[var(--text-muted)]">
+                    <Calendar size={14} strokeWidth={1.5} aria-hidden />
+                    {new Date(achievement.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                  </p>
+                </div>
               </div>
             </div>
           </motion.div>

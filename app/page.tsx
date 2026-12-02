@@ -1,4 +1,5 @@
 ﻿import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Projects from '@/components/sections/Projects';
@@ -27,12 +28,7 @@ export default function Page() {
         <CurrentlyBuilding />
         <Contact />
       </main>
-      <footer className="border-t border-[var(--border)]">
-        <div className="editorial-container flex flex-wrap items-center justify-between gap-3 py-7">
-          <p className="meta-text">Ark Tandon</p>
-          <p className="meta-text">Built with Next.js &amp; TypeScript</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
