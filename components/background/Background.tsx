@@ -1,7 +1,7 @@
 ﻿'use client';
 
 import dynamic from 'next/dynamic';
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePageVisible } from '@/hooks/usePageVisible';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -21,7 +21,7 @@ const SHADER_SPEED = { dark: 0.04, light: 0.025 } as const;
  * Layers, bottom to top:
  * 1. static theme-aware CSS base + subtle glow fallback (always present)
  * 2. ShaderGradient WebGL layer (client-only, lazy, paused when hidden/reduced motion)
- *    - light mode uses color blending to reveal shader hues without darkening the base
+ *    - light mode uses color blending to reveal shader hues while preserving base brightness
  * 3. theme-aware atmospheric veil for text readability
  * 4. existing portfolio content renders above this component
  */
@@ -31,6 +31,18 @@ function BackgroundImpl() {
   const visible = usePageVisible();
   const reduced = useReducedMotion();
   const { theme } = useTheme();
+  const shaderPalette = useMemo(() => {
+    const fallback = theme === 'light' ? LIGHT_PALETTE : DARK_PALETTE;
+    if (typeof window === 'undefined') return fallback;
+
+    const styles = window.getComputedStyle(document.documentElement);
+    return {
+      ...fallback,
+      color1: styles.getPropertyValue('--shader-color-1').trim() || fallback.color1,
+      color2: styles.getPropertyValue('--shader-color-2').trim() || fallback.color2,
+      color3: styles.getPropertyValue('--shader-color-3').trim() || fallback.color3,
+    };
+  }, [theme]);
 
   useEffect(() => {
     let cancelled = false;
@@ -72,6 +84,7 @@ function BackgroundImpl() {
       {/* Layer 2: WebGL shader; color blending keeps dark pixels from becoming black patches in light mode. */}
       {webgl ? (
         <div
+          key={theme}
           className="absolute inset-0 animate-[shader-fade_1.2s_ease-out_both]"
           style={{
             opacity: 'var(--shader-opacity)',
@@ -83,7 +96,7 @@ function BackgroundImpl() {
               pixelDensity={isMobile ? MOBILE_DENSITY : DESKTOP_DENSITY}
               animate={visible && !reduced}
               speed={SHADER_SPEED[theme]}
-              palette={theme === 'light' ? LIGHT_PALETTE : DARK_PALETTE}
+              palette={shaderPalette}
             />
           </ShaderErrorBoundary>
         </div>

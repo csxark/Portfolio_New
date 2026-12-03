@@ -14,11 +14,11 @@ export default function WhyWorkWithMe() {
       <div className="editorial-container">
         <Reveal>
           <p className="section-overline">06 / Why work with me</p>
-          <h2 className="section-title">A few working principles</h2>
+          <h2 className="principle-section-title">A few working principles</h2>
           <p className="section-intro">What to expect when collaborating on a project, stated plainly.</p>
         </Reveal>
 
-        <ol className="mt-14">
+        <ol className="mt-16">
           {whyWorkWithMe.map((item, index) => {
             const number = String(index + 1).padStart(2, '0');
             return (
@@ -27,15 +27,15 @@ export default function WhyWorkWithMe() {
                   <motion.article
                     whileHover={reduce ? undefined : { x: 4 }}
                     transition={{ duration: 0.25, ease: 'easeOut' }}
-                    className="group flex items-start gap-4 border-t border-[var(--border)] py-7 md:items-center md:gap-8"
+                    className="grid grid-cols-[64px_1fr] items-start gap-x-4 border-b border-[var(--border)] pb-10 last:border-b-0 md:grid-cols-[90px_1fr] md:gap-x-8 md:pb-12"
                   >
-                    <span className="meta-text shrink-0 tabular-nums text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]">
-                      {number} /
+                    <span className="meta-text shrink-0 tabular-nums text-right text-[var(--text-muted)]">
+                      {number}
                     </span>
                     <div className="min-w-0">
-                      <RevealText text={item.statement} as="h3" className="statement-xl" />
+                      <RevealText text={item.statement} as="h3" className="principle-heading" />
                       {item.detail ? (
-                        <p className="mt-3 max-w-2xl text-[0.9375rem] leading-[1.7] text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
+                        <p className="mt-4 max-w-[850px] text-[0.9375rem] leading-[1.65] text-[var(--text-secondary)]">
                           {item.detail}
                         </p>
                       ) : null}

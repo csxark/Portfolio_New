@@ -6,6 +6,13 @@ import RevealText from '@/components/ui/RevealText';
 import { experience, profileMetadata } from '@/lib/data';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 
+const interests = [
+  'Full-stack engineering',
+  'Data and generative AI applications',
+  'Developer tooling',
+  'Open-source collaboration',
+];
+
 export default function About() {
   const reduce = useSafeReducedMotion();
   const education = experience.find((item) => item.type === 'education');
@@ -29,19 +36,20 @@ export default function About() {
             <p className="body-lead max-w-2xl">{profileMetadata.tagline}</p>
           </Reveal>
 
-          <div className="mt-16 md:mt-20 grid gap-12 md:gap-24 lg:grid-cols-12">
+          <div className="mt-24 md:mt-32 grid gap-12 md:gap-24 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Reveal y={10}>
-                <RevealText
-                  text="Engineering philosophy"
-                  as="h3"
-                  className="meta-text mb-4 block uppercase tracking-[0.12em] text-[var(--text-primary)]"
-                />
-                <p className="text-[var(--text-secondary)] leading-[1.75] max-w-none">
-                  {profileMetadata.tagline}
+                <p className="meta-text mb-4 block uppercase tracking-[0.12em] text-[var(--text-primary)]">
+                  Engineering philosophy
                 </p>
-                <p className="mt-6 text-[var(--text-secondary)] leading-[1.75] max-w-none">
-                  {profileMetadata.bio}
+                <p className="text-sm text-[var(--text-secondary)] leading-[1.65] max-w-none">
+                  I enjoy turning complex ideas into reliable software. My work spans full-stack applications,
+                  AI-powered workflows, developer tools, and open-source projects.
+                </p>
+                <p className="mt-4 text-sm text-[var(--text-secondary)] leading-[1.65] max-w-none">
+                  I study Computer Science &amp; Engineering at Manipal University Jaipur (2024–2028). Alongside
+                  academics, I work on practical software projects, explore generative AI and retrieval-based
+                  systems, and contribute to open-source communities.
                 </p>
               </Reveal>
 
@@ -49,11 +57,11 @@ export default function About() {
                 <p className="meta-text mb-3 block uppercase tracking-[0.12em] text-[var(--text-primary)]">
                   Interests
                 </p>
-                <ul className="flex flex-wrap gap-3">
-                  {profileMetadata.focus.map((item, index) => (
+                <ul className="flex flex-wrap gap-2.5">
+                  {interests.map((item, index) => (
                     <Reveal key={item} delay={index * 0.05} y={6}>
                       <li
-                        className="border border-[var(--border)] px-3.5 py-1.5 rounded-md text-sm leading-none text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors duration-200"
+                        className="border border-[var(--border)] px-3 py-1 rounded text-sm leading-none text-[var(--text-secondary)]"
                       >
                         {item}
                       </li>
@@ -65,7 +73,7 @@ export default function About() {
 
             <div className="lg:col-span-5">
               <Reveal delay={0.12} y={10}>
-                <dl className="grid gap-5 border-t border-[var(--border)] pt-6">
+                <dl className="grid gap-0 border-t border-[var(--border)] pt-6">
                   {education ? (
                     <div className="rule-row">
                       <dt className="meta-text uppercase tracking-[0.12em] text-[var(--text-secondary)]">
@@ -76,10 +84,10 @@ export default function About() {
                           {education.role}
                         </dd>
                         <dd className="mt-1 text-[var(--text-secondary)]">
-                          {education.organization} · {education.period}
+                          {education.organization}
                         </dd>
-                        <dd className="mt-1 text-[var(--text-muted)]">
-                          {education.location}
+                        <dd className="mt-1 text-[var(--text-secondary)]">
+                          {education.period}
                         </dd>
                       </div>
                     </div>
@@ -88,13 +96,15 @@ export default function About() {
                     <dt className="meta-text uppercase tracking-[0.12em] text-[var(--text-secondary)]">
                       Location
                     </dt>
-                    <dd className="text-[var(--text-primary)]">{profileMetadata.location}</dd>
+                    <dd className="text-[var(--text-primary)] text-right">
+                      {profileMetadata.location}
+                    </dd>
                   </div>
                   <div className="rule-row">
                     <dt className="meta-text uppercase tracking-[0.12em] text-[var(--text-secondary)]">
                       Current focus
                     </dt>
-                    <dd className="text-[var(--text-primary)] leading-[1.5]">
+                    <dd className="text-[var(--text-primary)] leading-[1.5] text-right">
                       {profileMetadata.focus.join(' · ')}
                     </dd>
                   </div>
@@ -102,7 +112,7 @@ export default function About() {
                     <dt className="meta-text uppercase tracking-[0.12em] text-[var(--text-secondary)]">
                       Availability
                     </dt>
-                    <dd className="text-[var(--text-primary)] leading-[1.5]">
+                    <dd className="text-[var(--text-primary)] leading-[1.5] text-right">
                       {profileMetadata.availability}
                     </dd>
                   </div>

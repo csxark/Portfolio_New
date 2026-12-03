@@ -2,6 +2,7 @@
 
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
+import { ArrowUpRight } from 'lucide-react';
 import { currentlyBuilding } from '@/lib/data';
 
 export default function CurrentlyBuilding() {
@@ -29,7 +30,7 @@ export default function CurrentlyBuilding() {
                 y={12}
                 className="grid gap-6 border-b border-[var(--border)] py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-10"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 px-5 sm:px-6">
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     <span className="meta-text uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                       {item.status}
@@ -60,15 +61,38 @@ export default function CurrentlyBuilding() {
                   </div>
                   <div>
                     <dt className="meta-text uppercase tracking-[0.12em]">Technologies</dt>
-                    <dd className="mt-1 leading-[1.6] text-[var(--text-muted)]">
-                      Not listed yet
+                    <dd className="mt-1 flex flex-wrap gap-1.5 leading-none text-[var(--text-muted)]">
+                      {item.stack?.length ? (
+                        item.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="inline-flex items-center gap-1 rounded border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] px-2 py-0.5 text-[0.6875rem] font-medium tracking-[0.02em] text-[var(--text-primary)]"
+                          >
+                            {tech}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="mt-1 leading-[1.6]">Not listed yet</span>
+                      )}
                     </dd>
                   </div>
                   <div>
                     <dt className="meta-text uppercase tracking-[0.12em]">Link</dt>
-                    <dd className="mt-1 leading-[1.6] text-[var(--text-muted)]">
-                      Not available
-                    </dd>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 leading-[1.6] text-[var(--text-primary)] editorial-link inline-flex items-center gap-1.5"
+                      >
+                        View repository
+                        <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
+                      </a>
+                    ) : (
+                      <dd className="mt-1 leading-[1.6] text-[var(--text-muted)]">
+                        Not available
+                      </dd>
+                    )}
                   </div>
                 </dl>
               </Reveal>

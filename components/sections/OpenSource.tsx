@@ -1,11 +1,10 @@
-﻿'use client';
-
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { openSource, profileMetadata } from '@/lib/data';
 import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
 import { MOTION } from '@/lib/motion';
+import GitHubCalendar from '@/components/GitHubCalendar';
 
 export default function OpenSource() {
   const github = profileMetadata.socials.find((item) => item.platform === 'github');
@@ -20,6 +19,46 @@ export default function OpenSource() {
         <Reveal as="header" y={MOTION.ySmall} amount={0.2}>
           <p className="section-overline">05 / Open Source</p>
           <RevealText as="h2" text="Contributions & recognition" className="section-title" />
+        </Reveal>
+
+        <Reveal
+          as="div"
+          y={MOTION.ySmall}
+          delay={MOTION.stagger.group}
+          className="mt-10 border-y border-[var(--border)] py-7"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="meta-text uppercase tracking-[0.12em]">GitHub activity</p>
+              <p className="mt-2 text-[1.0625rem] font-medium text-[var(--text-primary)]">
+                Public contributions from @csxark
+              </p>
+            </div>
+            {github ? (
+              <a
+                href={`${github.url}?tab=overview&from=2026-01-01&to=2026-12-31`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meta-text editorial-link inline-flex items-center gap-1.5"
+              >
+                View profile
+                <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
+              </a>
+            ) : null}
+          </div>
+
+          <div className="mt-6 overflow-x-auto">
+            <GitHubCalendar username="csxark" />
+          </div>
+          <p className="meta-text mt-4 text-[var(--text-muted)]">
+            Less
+            <span className="mx-1 inline-block h-2.5 w-2.5 rounded-[2px] bg-black" aria-hidden />
+            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#c6e48b]" aria-hidden />
+            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#7bc96f]" aria-hidden />
+            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#239a3b]" aria-hidden />
+            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#196127]" aria-hidden />
+            More
+          </p>
         </Reveal>
 
         <div className="mt-12 grid gap-12 border-t border-[var(--border)] pt-10 md:grid-cols-[minmax(220px,0.82fr)_minmax(0,1.18fr)] md:gap-14 lg:gap-16">
@@ -59,7 +98,7 @@ export default function OpenSource() {
                 </p>
               )}
               <p className="meta-text mt-6 leading-[1.65] text-[var(--text-muted)]">
-                Contribution charts and aggregate statistics are omitted because no verified data is available.
+                The calendar reflects public GitHub activity and may take time to update after new contributions.
               </p>
             </div>
           </Reveal>

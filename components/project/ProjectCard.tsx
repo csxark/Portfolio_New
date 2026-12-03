@@ -83,6 +83,13 @@ function ProjectVisual({ project, className }: { project: Project; className?: s
       <div className="meta-text uppercase tracking-[0.14em]">{project.category}</div>
       <div className="mt-2 flex items-baseline gap-1">
         <span className="meta-text">{project.year}</span>
+        {project.status && (
+          <span
+            className="meta-text inline-flex items-center gap-1 rounded border border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)] bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] px-2 py-0.5 text-[0.625rem] font-medium text-[var(--accent)]"
+          >
+            {project.status}
+          </span>
+        )}
       </div>
       <div>
         <p className="mt-3 text-[clamp(1.5rem,1.2rem+1.4vw,2.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]">
@@ -155,7 +162,7 @@ export default function ProjectCard({ project, index, align, featured }: Project
                 <span className="meta-text">{project.year}</span>
               </div>
               <h3 className="mt-5 project-title">{project.title}</h3>
-              <p className="mt-6 max-w-36 body-lead">{project.description}</p>
+              <p className="mt-6 max-w-72 body-lead">{project.description}</p>
             </div>
             <div className="mt-10 border-t border-[var(--border)] pt-6">
               <ProjectStack stack={project.stack} />
@@ -191,7 +198,7 @@ export default function ProjectCard({ project, index, align, featured }: Project
           </div>
           <div
             className={cn(
-              'min-w-0 flex flex-col justify-center',
+              'min-w-0 flex flex-col justify-center px-5 sm:px-6',
               align === 'left' ? 'md:order-1 md:col-span-5' : 'md:order-2 md:col-span-5',
             )}
           >
@@ -201,7 +208,7 @@ export default function ProjectCard({ project, index, align, featured }: Project
               <span className="meta-text">{project.year}</span>
             </div>
             <h3 className="mt-5 project-title">{project.title}</h3>
-            <p className="mt-6 max-w-36 body-lead">{project.description}</p>
+            <p className="mt-6 max-w-72 body-lead">{project.description}</p>
             <div className="mt-8">
               <ProjectStack stack={project.stack} />
             </div>

@@ -15,11 +15,11 @@ export type ShaderPalette = {
   grain: 'on' | 'off';
 };
 
-/** Dark mode: warm burnt-orange / red / olive atmosphere on deep black. */
+/** Dark mode: orange, deep blue, and light gray from the site palette. */
 export const DARK_PALETTE: ShaderPalette = {
-  color1: '#ff7a2f',
-  color2: '#c43a2b',
-  color3: '#8a7a2a',
+  color1: '#FE7F2D',
+  color2: '#233D4D',
+  color3: '#000000',
   brightness: 0.6,
   reflection: 0.3,
   uStrength: 0.3,
@@ -28,15 +28,15 @@ export const DARK_PALETTE: ShaderPalette = {
   grain: 'on',
 };
 
-/** Light mode: saturated sky-blue/cyan highlights that remain visible on a pale base. */
+/** Light mode uses the same palette with the light-gray base kept visible. */
 export const LIGHT_PALETTE: ShaderPalette = {
-  color1: '#1976D2',
-  color2: '#3156C8',
-  color3: '#00A5C8',
-  brightness: 0.9,
-  reflection: 0.2,
-  uStrength: 0.3,
-  uDensity: 0.82,
+  color1: '#C4510A',
+  color2: '#233D4D',
+  color3: '#EAECF0',
+  brightness: 0.72,
+  reflection: 0.12,
+  uStrength: 0.2,
+  uDensity: 0.75,
   lightType: '3d',
   grain: 'off',
 };

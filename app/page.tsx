@@ -1,9 +1,11 @@
 ﻿import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Projects from '@/components/sections/Projects';
 import Toolkit from '@/components/sections/Toolkit';
 import Experience from '@/components/sections/Experience';
+import LeadershipExperience from '@/components/sections/LeadershipExperience';
 import OpenSource from '@/components/sections/OpenSource';
 import WhyWorkWithMe from '@/components/sections/WhyWorkWithMe';
 import CurrentlyBuilding from '@/components/sections/CurrentlyBuilding';
@@ -22,17 +24,13 @@ export default function Page() {
         <Projects />
         <Toolkit />
         <Experience />
+        <LeadershipExperience />
         <OpenSource />
         <WhyWorkWithMe />
         <CurrentlyBuilding />
         <Contact />
       </main>
-      <footer className="border-t border-[var(--border)]">
-        <div className="editorial-container flex flex-wrap items-center justify-between gap-3 py-7">
-          <p className="meta-text">Ark Tandon</p>
-          <p className="meta-text">Built with Next.js &amp; TypeScript</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

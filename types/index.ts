@@ -23,10 +23,11 @@ export interface Project {
   description: string;
   category: string;
   stack: string[];
-  githubUrl?: string;
-  liveUrl?: string;
+  githubUrl?: string | null;
+  liveUrl?: string | null;
   image?: string;
   featured?: boolean;
+  status?: string;
 }
 
 export interface ToolkitCategory {
@@ -52,7 +53,16 @@ export interface OpenSourceItem {
   period: string;
   description: string;
   url?: string;
-  type: 'contribution' | 'project-admin' | 'award';
+  type: 'contribution' | 'project-admin' | 'maintainer' | 'award';
+}
+
+export interface LeadershipItem {
+  id: string;
+  organization: string;
+  designation: string;
+  period?: string;
+  summary?: string;
+  responsibilities: string[];
 }
 
 export interface BuildingItem {
@@ -60,6 +70,8 @@ export interface BuildingItem {
   title: string;
   status: string;
   description: string;
+  stack?: string[];
+  url?: string;
 }
 
 export interface NavItem {

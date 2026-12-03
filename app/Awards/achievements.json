@@ -1,8 +1,10 @@
 [
   {
     "id": "cert-1",
-    "title": "Ai/ML Intro By ISRO",
-    "description": "Completed an online course on AI/ML by ISRO. In this course, I learned about the basics of AI/ML and how it is used in space research and GeoData analysis.",
+    "title": "AI/ML Intro by ISRO",
+    "organization": "ISRO",
+    "category": "Certifications",
+    "description": "Completed an online course on AI/ML by ISRO. Learned the basics of AI/ML and how it is used in space research and GeoData analysis.",
     "date": "2024-08-23",
     "image_url": "/images/certification/isro_ai_ml.webp",
     "type": "certification"
@@ -10,7 +12,9 @@
   {
     "id": "cert-2",
     "title": "DSA in Python",
-    "description": "Completed the Data Structures and Algorithms in Python course by IIT Madras on the NPTEL platform. This course helped me strengthen my problem-solving skills and understand various data structures and algorithms using Python.",
+    "organization": "NPTEL (IIT Madras)",
+    "category": "Certifications",
+    "description": "Completed the Data Structures and Algorithms in Python course by IIT Madras on the NPTEL platform. Strengthened problem-solving skills and understanding of data structures and algorithms using Python.",
     "date": "2025-09-28",
     "image_url": "/images/certification/nptel_dsa_python.webp",
     "type": "certification"
@@ -18,7 +22,9 @@
   {
     "id": "cert-3",
     "title": "Generative and Agentic AI",
-    "description": "Completed the Generative and Agentic AI course by Hitesh Choudhary and Piyush Garg on the Coursera platform. This course provided a comprehensive understanding of generative AI models and their applications.",
+    "organization": "Coursera",
+    "category": "Certifications",
+    "description": "Completed the Generative and Agentic AI course by Hitesh Choudhary and Piyush Garg on Coursera. Comprehensive understanding of generative AI models and their applications.",
     "date": "2026-03-24",
     "image_url": "/images/certification/genai.webp",
     "type": "certification"
@@ -26,7 +32,9 @@
   {
     "id": "award-1",
     "title": "Webathon Winner",
-    "description": "First place in a regional hackathon for building an interactive web application that promotes Education for All.We bagged 1st place at the Webathon – Pravah’25, SKIT Jaipur! I learned a lot about web development and how to work in a team. I also learned about the importance of deadlines and how to manage time effectively.",
+    "organization": "SKIT Jaipur (Pravah'25)",
+    "category": "Awards",
+    "description": "First place in a regional hackathon for building an interactive web application that promotes Education for All. Bagged 1st place at the Webathon – Pravah'25, SKIT Jaipur.",
     "date": "2025-02-18",
     "image_url": "/images/certification/webathon_winner.webp",
     "type": "award"
@@ -34,7 +42,9 @@
   {
     "id": "award-2",
     "title": "GirlScript Summer of Code 2025",
-    "description": "Selected as a Contributor in GirlScript Summer of Code 2025. Worked in Open Source projects and contributed to the community. Gained experience in collaborative coding, version control, and open-source best practices. It was a great to enhance my coding skills and connect with like-minded individuals.",
+    "organization": "GirlScript",
+    "category": "Open Source",
+    "description": "Selected as a Contributor in GirlScript Summer of Code 2025. Worked on open-source projects and contributed to the community. Gained experience in collaborative coding, version control, and open-source best practices.",
     "date": "2025-11-07",
     "image_url": "/images/certification/gssoc.webp",
     "type": "award"
@@ -42,7 +52,9 @@
   {
     "id": "award-3",
     "title": "Student Excellence Award",
-    "description": "Recognized for outstanding academic performance and contributions to the university community. This award acknowledges my dedication to excellence in both academics and extracurricular activities.",
+    "organization": "Manipal University Jaipur",
+    "category": "Awards",
+    "description": "Recognized for outstanding academic performance and contributions to the university community. Acknowledges dedication to excellence in academics and extracurricular activities.",
     "date": "2026-03-19",
     "image_url": "/images/certification/excellence.png",
     "type": "award"
@@ -50,7 +62,9 @@
   {
     "id": "award-4",
     "title": "Top 6 Project Admin in EliteCoders Winter of Code 2026",
-    "description": "Recognized as one of the top 6 project admins in the EliteCoders Winter of Code 2026. This award highlights my leadership and organizational skills in managing open-source projects and contributing to the coding community. Being selected as a top project admin is a testament to my dedication and impact in the open-source ecosystem.",
+    "organization": "EliteCoders",
+    "category": "Leadership",
+    "description": "Recognized as one of the top 6 project admins in the EliteCoders Winter of Code 2026. Highlights leadership and organizational skills in managing open-source projects and contributing to the coding community.",
     "date": "2026-03-15",
     "image_url": "/images/certification/projectadmin.webp",
     "type": "award"
