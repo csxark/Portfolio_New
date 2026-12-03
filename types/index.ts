@@ -53,7 +53,16 @@ export interface OpenSourceItem {
   period: string;
   description: string;
   url?: string;
-  type: 'contribution' | 'project-admin' | 'award';
+  type: 'contribution' | 'project-admin' | 'maintainer' | 'award';
+}
+
+export interface LeadershipItem {
+  id: string;
+  organization: string;
+  designation: string;
+  period?: string;
+  summary?: string;
+  responsibilities: string[];
 }
 
 export interface BuildingItem {

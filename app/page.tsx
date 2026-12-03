@@ -5,6 +5,7 @@ import About from '@/components/sections/About';
 import Projects from '@/components/sections/Projects';
 import Toolkit from '@/components/sections/Toolkit';
 import Experience from '@/components/sections/Experience';
+import LeadershipExperience from '@/components/sections/LeadershipExperience';
 import OpenSource from '@/components/sections/OpenSource';
 import WhyWorkWithMe from '@/components/sections/WhyWorkWithMe';
 import CurrentlyBuilding from '@/components/sections/CurrentlyBuilding';
@@ -23,6 +24,7 @@ export default function Page() {
         <Projects />
         <Toolkit />
         <Experience />
+        <LeadershipExperience />
         <OpenSource />
         <WhyWorkWithMe />
         <CurrentlyBuilding />

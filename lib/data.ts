@@ -1,6 +1,7 @@
 import type {
   BuildingItem,
   ExperienceItem,
+  LeadershipItem,
   NavItem,
   OpenSourceItem,
   ProfileMetadata,
@@ -96,81 +97,149 @@ export const toolkit: ToolkitCategory[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    id: 'edu-muj',
-    organization: 'Manipal University Jaipur',
-    role: 'B.Tech, Computer Science & Engineering',
-    period: '2024 - 2028',
-    location: 'Jaipur, India',
-    summary: 'Undergraduate study in computer science and engineering.',
-    highlights: ['Coursework and projects in software development and data/AI topics (TODO: add specific coursework if desired).'],
-    type: 'education',
-  },
-  {
-    id: 'learnit',
-    organization: 'LearnIT',
-    role: 'Senior Coordinator, Web Developer',
-    period: 'May 2025 - Apr 2026',
-    location: 'TODO: Add location/mode',
-    summary: 'Worked on student-facing web interfaces and team coordination.',
+    id: 'maximus-atlas',
+    organization: 'Maximus Atlas',
+    role: 'Frontend Developer Intern',
+    period: '21 May 2026 – 21 July 2026',
+    location: 'Remote',
+    summary: 'Completed a two-month remote internship in the Information Technology department, contributing to frontend development activities and assigned development tasks.',
     highlights: [
-      'Built and maintained React/Node.js interfaces for student-facing workflows.',
-      'Supported deployment and release processes for club web projects.',
+      'Participated in frontend development activities and contributed to assigned development tasks.',
+      'Demonstrated practical software development skills, professionalism, and collaborative working capabilities.',
+      'Successfully completed the internship and received an official internship completion certificate.',
     ],
     type: 'experience',
-    logo: '/images/experience/LearnIT.svg',
+  },
+];
+
+export const leadership: LeadershipItem[] = [
+  {
+    id: 'cscl-head-technical',
+    organization: 'Cyber Space Club, Manipal University Jaipur',
+    designation: 'Head-Technical',
+    period: 'November 2025 – March 2026',
+    summary: 'Led technical operations and student-focused technical initiatives for the campus technical club.',
+    responsibilities: [
+      'Led technical operations and student-focused technical initiatives.',
+      'Coordinated technical activities, workshops, and collaborative events.',
+    ],
   },
   {
-    id: 'ewoc-admin',
-    organization: 'EliteCoders Winter of Code 2026',
-    role: 'Project Admin',
-    period: 'Jan 2026 - Mar 2026',
-    summary: 'Managed an open-source project during EliteCoders Winter of Code 2026.',
-    highlights: [
-      'Reviewed contributions and coordinated issue triage for project repositories.',
-      'Recognized among the top 6 project admins (award listed on Awards page).',
+    id: 'cscl-senior-coordinator-technical',
+    organization: 'Cyber Space Club, Manipal University Jaipur',
+    designation: 'Senior Coordinator Technical',
+    period: 'May 2025 – November 2025',
+    summary: 'Supported technical event organization and development initiatives within the campus technical club.',
+    responsibilities: [
+      'Supported technical event organization and development initiatives.',
+      'Coordinated technical sessions and student activities.',
     ],
-    type: 'experience',
-    logo: '/images/experience/ewoc.png',
   },
   {
-    id: 'gssoc',
-    organization: 'GirlScript Summer of Code 2025',
-    role: 'Open Source Contributor',
-    period: 'Jul 2025 - Oct 2025',
-    summary: 'Contributed to open-source repositories during GSSoC 2025.',
-    highlights: [
-      'Submitted fixes and improvements across participating repositories.',
-      'Worked with maintainers through pull requests and reviews.',
+    id: 'learnit-senior-coordinator-webdev',
+    organization: 'LearnIT — Department of Information Technology',
+    designation: 'Senior Coordinator – Web Development',
+    period: 'May 2025 – April 2026',
+    summary: 'Led frontend development initiatives and collaborative learning activities, mentoring students and organizing technical events for the department technical group.',
+    responsibilities: [
+      'Led frontend development initiatives.',
+      'Mentored 20+ students in frontend development and API integration.',
+      'Organized 6+ technical events.',
+      'Supported events involving 100+ participants.',
+      'Supported web application development and deployment.',
     ],
-    type: 'experience',
-    logo: '/images/experience/Gssoc.jpg',
+  },
+  {
+    id: 'iic-technical-director',
+    organization: 'International Innovation Challenge 3.0',
+    designation: 'Technical Director',
+    period: 'May 2026 – September 2026',
+    summary: 'Held technical leadership responsibilities for the innovation challenge and supported event execution.',
+    responsibilities: [
+      'Held technical leadership responsibilities for the innovation challenge.',
+      'Coordinated technical activities and supported event execution.',
+      'Contributed to the technical organization of the initiative.',
+    ],
+  },
+  {
+    id: 'ecsoc-campus-ambassador',
+    organization: 'Elite Coders Summer of Code 2026 (ECSoC 2026)',
+    designation: 'Campus Ambassador',
+    summary: 'Represented the program at the campus level and promoted open-source participation and developer community engagement.',
+    responsibilities: [
+      'Represented the program at the campus level.',
+      'Promoted open-source participation and developer community engagement.',
+      'Supported awareness and participation in the program.',
+    ],
+  },
+  {
+    id: 'perplexity-campus-ambassador',
+    organization: 'Perplexity',
+    designation: 'Campus Ambassador',
+    summary: 'Campus-level representation of Perplexity, driving technology awareness and community engagement among students.',
+    responsibilities: [
+      'Campus-level representation of Perplexity.',
+      'Technology awareness and community engagement.',
+      'Promoting awareness and adoption of AI-powered tools among students.',
+    ],
+  },
+  {
+    id: 'osc-global-campus-lead',
+    organization: 'Open Source Connect Global 2026',
+    designation: 'Campus Lead',
+    summary: 'Led a campus community of 100+ students for approximately six months, promoting open-source participation and community building.',
+    responsibilities: [
+      'Led a campus community of 100+ students for approximately six months.',
+      'Represented the initiative at the campus level.',
+      'Supported open-source community engagement.',
+      'Encouraged student participation in collaborative development initiatives.',
+    ],
   },
 ];
 
 export const openSource: OpenSourceItem[] = [
   {
-    id: 'ewoc-top-admin',
-    title: 'Top 6 Project Admin - EliteCoders Winter of Code 2026',
-    period: 'Mar 2026',
-    description: 'Recognized for project administration during EliteCoders Winter of Code 2026.',
+    id: 'ewoc-project-admin',
+    title: 'Elite Coders Winter of Code 2026 — Project Administrator',
+    period: 'Jan 2026 – Mar 2026',
+    description:
+      'Reviewed 100+ pull requests and mentored 50+ contributors. Guided contributors on code quality, Git workflows, and development standards, and introduced structured feedback templates to improve PR turnaround. Achievement: Top 6 Project Admin.',
+    url: '/Awards',
+    type: 'project-admin',
+  },
+  {
+    id: 'ecsoc-project-admin',
+    title: 'Elite Coders Summer of Code 2026 — Project Administrator',
+    period: '2026',
+    description:
+      'Maintained CryptoViz and coordinated contributors and repository activities. Built and debugged GitHub Actions workflows, automated contributor welcome messages, issue/PR labeling, stale assignment cleanup, and bulk issue creation from Markdown files. Achievement: Top 5 Project Admin.',
     url: '/Awards',
     type: 'project-admin',
   },
   {
     id: 'gssoc-contributor',
-    title: 'GirlScript Summer of Code 2025 - Contributor',
-    period: 'Jul - Nov 2025',
-    description: 'Open-source contributions during GSSoC 2025.',
+    title: 'GirlScript Summer of Code 2025 — Contributor',
+    period: 'Jul 2025 – Oct 2025',
+    description:
+      'Contributed to open-source repositories through feature development, bug fixing, documentation improvements, pull request contributions, and collaborative development.',
     url: '/Awards',
     type: 'contribution',
   },
   {
-    id: 'devblocks',
-    title: 'DevBlocks — GitHub README Components & Developer Profile Builder',
-    period: 'Currently Building',
-    description: 'Component-driven toolkit for rich GitHub READMEs and developer profiles: shared core, component registry, React component library, SVG rendering engine, CLI tooling, and optional GitHub data integration.',
-    url: 'https://github.com/csxark/DevBlocks',
-    type: 'project-admin',
+    id: 'osc-contributor',
+    title: 'Open Source Connect Global 2026 — Contributor',
+    period: '2026',
+    description:
+      'Contributed to open-source repositories through feature development, bug fixing, documentation improvements, pull request contributions, and collaborative development.',
+    type: 'contribution',
+  },
+  {
+    id: 'ecsoc-contributor',
+    title: 'Elite Coders Summer of Code 2026 — Contributor',
+    period: '2026',
+    description:
+      'Contributed to open-source repositories through feature development, bug fixing, documentation improvements, pull request contributions, and collaborative development.',
+    type: 'contribution',
   },
 ];
 
@@ -189,7 +258,7 @@ export const contactLinks = [
   { label: 'Email', value: 'arktandoncs@gmail.com', href: 'mailto:arktandoncs@gmail.com' },
   { label: 'GitHub', value: 'github.com/csxark', href: 'https://github.com/csxark' },
   { label: 'LinkedIn', value: 'linkedin.com/in/csxark', href: 'https://www.linkedin.com/in/csxark/' },
-  { label: 'Resume', value: 'TODO: Add resume PDF link', href: 'TODO' },
+  // { label: 'Resume', value: 'TODO: Add resume PDF link', href: 'TODO' },
 ];
 
 
@@ -215,7 +284,6 @@ export const whyWorkWithMe: WhyWorkItem[] = [
   {
     id: 'open-source',
     statement: 'I collaborate openly and take ownership.',
-    detail:
-      'Open-source contributions and technical communities have shaped how I work. Through programs like GirlScript Summer of Code 2025 and EliteCoders Winter of Code 2026, I have contributed to projects, taken on maintenance responsibilities, and learned to work with collaborative engineering teams.',
+    detail: '',
   },
 ];
