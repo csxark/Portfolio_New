@@ -54,12 +54,12 @@ export default function CertificateCard({ item, index, onSelect }: CertificateCa
       </div>
 
       {/* Certificate preview */}
-      <div className="relative flex-1 overflow-hidden bg-[#F1EEE7]">
+      <div className="relative flex-1 overflow-hidden bg-[#0B0B0D]">
         <Image
           src={item.image_url}
           alt={item.title}
           fill
-          className="object-contain p-6"
+          className="object-cover p-0"
           sizes="(min-width: 1024px) 320px, (min-width: 768px) 48vw, 100vw"
         />
       </div>

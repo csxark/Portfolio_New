@@ -36,12 +36,12 @@ export default function FeaturedAchievement({ item, index }: FeaturedAchievement
       transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
       className="relative flex flex-col lg:flex-row gap-0 overflow-hidden border border-[rgba(242,238,235,0.11)] bg-[#141315] rounded-xl shadow-[0_20px_40px_-12px_rgba(0,0,0,0.35)]"
     >
-      <div className="relative flex-1 min-w-[320px] lg:w-[42%] overflow-hidden bg-[#F1EEE7]">
+      <div className="relative flex-1 min-w-[320px] lg:w-[42%] overflow-hidden bg-[#0B0B0D]">
         <Image
           src={item.image_url}
           alt={item.title}
           fill
-          className="object-contain p-8 lg:p-12"
+          className="object-cover p-0"
           sizes="(min-width: 1024px) 420px, 100vw"
         />
       </div>
