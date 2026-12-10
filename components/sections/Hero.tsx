@@ -3,8 +3,16 @@
 import AnimatedTextRotator from '@/components/ui/AnimatedTextRotator';
 import ActivityBadge from '@/components/ui/ActivityBadge';
 import Reveal from '@/components/ui/Reveal';
+import RoleRotator from '@/components/ui/RoleRotator';
 import { profileMetadata, toolkit } from '@/lib/data';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
+
+const HERO_ROLES = [
+  'Software Developer',
+  'AI Engineering',
+  'Data Science',
+  'Open-Source Contributions',
+] as const;
 
 export default function Hero() {
   const reduce = useSafeReducedMotion();
@@ -18,13 +26,8 @@ export default function Hero() {
   return (
     <section id="profile" className="section-anchor">
       <div className="editorial-container pb-[clamp(4rem,8vw,6.5rem)] pt-[clamp(3.5rem,7vw,6rem)]">
-        <div className="flex flex-wrap items-center gap-3 mb-10">
+        <div className="mb-10 flex flex-wrap items-center gap-3">
           <ActivityBadge status="available" />
-          <span className="meta-text text-[var(--text-secondary)] text-[0.7rem] leading-none">
-            Software internships · AI engineering · Open-source contributions
-          </span>
-          <span className="meta-text text-[var(--text-muted)]">·</span>
-          <span className="meta-text">{profileMetadata.role}</span>
         </div>
 
         <div className="grid gap-3 md:gap-4">
@@ -37,7 +40,7 @@ export default function Hero() {
             order="start"
           />
           <Reveal delay={0.2}>
-            <p className="hero-role">{profileMetadata.role}</p>
+            <RoleRotator roles={HERO_ROLES} className="hero-role" />
           </Reveal>
           <Reveal delay={0.3}>
             <p className="meta-text max-w-[34rem] leading-[1.6]">{focus}</p>
