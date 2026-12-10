@@ -86,3 +86,16 @@ export interface WhyWorkItem {
   statement: string;
   detail?: string;
 }
+
+export interface Achievement {
+  id: string;
+  title: string;
+  organization: string;
+  category: string;
+  description: string;
+  date: string;
+  image_url?: string;
+  type: string;
+  credentialId?: string;
+  verificationUrl?: string;
+}

@@ -68,5 +68,41 @@
     "date": "2026-03-15",
     "image_url": "/images/certification/projectadmin.webp",
     "type": "award"
+  },
+  {
+    "id": "cert-4",
+    "title": "AI capabilities and limitations",
+    "organization": "Claude Academy",
+    "category": "Certifications",
+    "description": "Completed the AI capabilities and limitations course by Claude Academy, covering practical model strengths, constraints, and responsible evaluation in real-world workflows.",
+    "date": "2026-12-10",
+    "image_url": "/images/certification/ai-capabilities-and-limitations.jpg",
+    "type": "certification",
+    "credentialId": "330f68601a56f7e3ac1b527a41a94003",
+    "verificationUrl": "https://academy.claude.com/verify/330f68601a56f7e3ac1b527a41a94003"
+  },
+  {
+    "id": "cert-5",
+    "title": "AI Fluency: Framework and foundations",
+    "organization": "Claude Academy",
+    "category": "Certifications",
+    "description": "Completed the AI Fluency: Framework and foundations course by Claude Academy, focusing on structured frameworks for collaborating effectively and safely with AI systems.",
+    "date": "2026-12-10",
+    "image_url": "/images/certification/ai-fluency-framework-foundations.jpg",
+    "type": "certification",
+    "credentialId": "18fe49d0844bd259877cc519ef0df0e3",
+    "verificationUrl": "https://academy.claude.com/verify/18fe49d0844bd259877cc519ef0df0e3"
+  },
+  {
+    "id": "cert-6",
+    "title": "Introduction to Model Context Protocol",
+    "organization": "Claude Academy",
+    "category": "Certifications",
+    "description": "Completed the Introduction to Model Context Protocol course by Claude Academy, learning MCP architecture, servers, tools, and standardized context integration for AI applications.",
+    "date": "2026-12-10",
+    "image_url": "/images/certification/introduction-to-model-context-protocol.jpg",
+    "type": "certification",
+    "credentialId": "0361721a2a55de42a39e227566627b27",
+    "verificationUrl": "https://academy.claude.com/verify/0361721a2a55de42a39e227566627b27"
   }
 ]

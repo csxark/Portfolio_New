@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { motion, type HTMLMotionProps } from 'framer-motion';
 import { createElement, type ElementType, type ReactNode } from 'react';
@@ -12,7 +12,7 @@ interface RevealProps {
   delay?: number;
   y?: number;
   as?: ElementType;
-  amount?: number;
+  amount?: number | 'some' | 'all';
 }
 
 export default function Reveal({

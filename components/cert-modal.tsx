@@ -3,22 +3,11 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { X, Calendar, Award, Trophy, ExternalLink } from 'lucide-react';
+import { X, Award, Trophy, ExternalLink } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
-
-interface Achievement {
-  id: string;
-  title: string;
-  organization: string;
-  category: string;
-  description: string;
-  date: string;
-  image_url: string;
-  type: 'certification' | 'award';
-  credentialId?: string;
-  verificationUrl?: string;
-}
+import { formatAchievementMonthYear } from '@/lib/achievements';
+import type { Achievement } from '@/types';
 
 interface CertModalProps {
   open: boolean;
@@ -83,9 +72,9 @@ export default function CertModal({ open, onClose, achievement }: CertModalProps
     return () => window.removeEventListener('keydown', trapTab);
   }, [open]);
 
-  const isAward = achievement?.type === 'award';
+  const isAward = achievement?.type?.toLowerCase().includes('award') ?? false;
   const Icon = isAward ? Award : Trophy;
-  const year = achievement ? new Date(achievement.date).getUTCFullYear() : null;
+  const formattedDate = achievement ? formatAchievementMonthYear(achievement.date) : '';
 
   return (
     <AnimatePresence>
@@ -123,39 +112,49 @@ export default function CertModal({ open, onClose, achievement }: CertModalProps
                 <h3 className="text-[1.125rem] font-semibold tracking-[-0.015em] text-[var(--text-primary)] leading-snug">
                   {achievement.title}
                 </h3>
-                <p className="mt-1 text-[0.8rem] text-[var(--text-secondary)] uppercase tracking-[0.05em] font-medium">
-                  {achievement.organization}
-                </p>
+                {achievement.organization ? (
+                  <p className="mt-1 text-[0.8rem] text-[var(--text-secondary)] uppercase tracking-[0.05em] font-medium">
+                    {achievement.organization}
+                  </p>
+                ) : null}
               </div>
               <button type="button" onClick={onClose} aria-label="Close dialog" className="inline-flex items-center justify-center border border-[var(--border)] p-2 rounded-md text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]">
                 <X size={16} strokeWidth={1.5} aria-hidden />
               </button>
             </div>
             <div className="grid gap-6 p-6 md:grid-cols-2">
-              <div className="relative border border-[var(--border)] bg-[#F1EEE7] overflow-hidden rounded-xl min-h-[240px] sm:min-h-[340px] lg:min-h-[420px]">
-                <Image
-                  src={achievement.image_url}
-                  alt={achievement.title}
-                  fill
-                  className="object-contain p-4 lg:p-8"
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                />
+              <div className="relative flex items-center justify-center border border-[var(--border)] bg-[#F1EEE7] overflow-hidden rounded-xl min-h-[240px] sm:min-h-[340px] lg:min-h-[420px]">
+                {achievement.image_url ? (
+                  <Image
+                    src={achievement.image_url}
+                    alt={achievement.title}
+                    fill
+                    className="object-contain p-4 lg:p-8"
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                  />
+                ) : (
+                  <Icon size={48} strokeWidth={1.25} className="text-[#233d4d]" aria-hidden />
+                )}
               </div>
               <div className="flex flex-col justify-center">
-                <p className="text-[0.9375rem] leading-[1.75] text-[var(--text-primary)] whitespace-pre-line">
-                  {achievement.description}
-                </p>
+                {achievement.description ? (
+                  <p className="text-[0.9375rem] leading-[1.75] text-[var(--text-primary)] whitespace-pre-line">
+                    {achievement.description}
+                  </p>
+                ) : null}
                 <div className="mt-6 pt-6 border-t border-[var(--border)] space-y-3">
                   {achievement.credentialId && (
-                    <div className="flex items-start gap-3 text-[0.85rem]">
+                    <div className="flex flex-wrap items-start gap-3 text-[0.85rem]">
                       <span className="shrink-0 text-[var(--text-muted)] uppercase tracking-[0.05em] font-medium text-[0.7rem]">Credential ID</span>
-                      <span className="text-[var(--text-primary)]">{achievement.credentialId}</span>
+                      <span className="break-all text-[var(--text-primary)]">{achievement.credentialId}</span>
                     </div>
                   )}
-                  <div className="flex items-center gap-3 text-[0.85rem]">
-                    <span className="shrink-0 text-[var(--text-muted)] uppercase tracking-[0.05em] font-medium text-[0.7rem]">Year</span>
-                    <span className="text-[var(--text-primary)]">{year}</span>
-                  </div>
+                  {formattedDate ? (
+                    <div className="flex items-center gap-3 text-[0.85rem]">
+                      <span className="shrink-0 text-[var(--text-muted)] uppercase tracking-[0.05em] font-medium text-[0.7rem]">Issued</span>
+                      <span className="text-[var(--text-primary)]">{formattedDate}</span>
+                    </div>
+                  ) : null}
                   {achievement.verificationUrl && (
                     <Link
                       href={achievement.verificationUrl}

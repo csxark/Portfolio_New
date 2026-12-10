@@ -1,13 +1,13 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { projects } from '@/lib/data';
 import ProjectCard from '@/components/project/ProjectCard';
 import Reveal from '@/components/ui/Reveal';
-import { MOTION, staggerContainer, viewportOnce } from '@/lib/motion';
+import { MOTION } from '@/lib/motion';
 
 export default function Projects() {
-  const [featured, ...rest] = projects;
+  const featured = projects.find((p) => p.featured) ?? projects[0];
+  const rest = projects.filter((p) => p !== featured);
   const todo = rest.find((p) => p.id.includes('todo'));
   const mainRest = rest.filter((p) => !p.id.includes('todo'));
 
@@ -28,13 +28,7 @@ export default function Projects() {
           ) : null}
 
           <div className="mt-16">
-            <motion.div
-              variants={staggerContainer(0, MOTION.stagger.children)}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              className="space-y-20 md:space-y-28"
-            >
+            <div className="space-y-20 md:space-y-28">
               {mainRest.map((project, index) => (
                 <ProjectCard
                   key={project.id}
@@ -43,7 +37,7 @@ export default function Projects() {
                   align={index % 2 === 0 ? 'left' : 'right'}
                 />
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {todo ? (
