@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import GitHubInteractiveCalendar from '@/components/GitHubInteractiveCalendar';
 
 const getContributionCalendar = cache(async (username: string) => {
   const response = await fetch(`https://ghchart.rshah.org/${username}`, {
@@ -11,34 +12,17 @@ const getContributionCalendar = cache(async (username: string) => {
 
   return (await response.text())
     .replace('<svg version="1.1"', '<svg viewBox="0 0 663 104" preserveAspectRatio="xMinYMin meet" version="1.1"')
-    .replaceAll('#eeeeee', '#1e1e1f');
+    .replaceAll('#eeeeee', 'rgba(127, 127, 127, 0.16)');
 });
 
 export default async function GitHubCalendar({ username }: { username: string }) {
-  let calendar: string;
+  let calendar: string | null = null;
 
   try {
     calendar = await getContributionCalendar(username);
   } catch {
-    return (
-      <p className="meta-text text-[var(--text-muted)]">
-        GitHub contribution data is temporarily unavailable.
-      </p>
-    );
+    calendar = null;
   }
 
-  return (
-    <a
-      href={`https://github.com/${username}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View ${username}'s GitHub contribution calendar`}
-      className="block min-w-[680px]"
-    >
-      <span
-        className="block [&_svg]:block [&_svg]:h-auto [&_svg]:w-full"
-        dangerouslySetInnerHTML={{ __html: calendar }}
-      />
-    </a>
-  );
+  return <GitHubInteractiveCalendar username={username} fallbackSvg={calendar} />;
 }

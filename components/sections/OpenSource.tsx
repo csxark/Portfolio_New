@@ -5,29 +5,72 @@ import Reveal from '@/components/ui/Reveal';
 import RevealText from '@/components/ui/RevealText';
 import { MOTION } from '@/lib/motion';
 import GitHubCalendar from '@/components/GitHubCalendar';
+import GitHubOpenSourceLive from '@/components/sections/GitHubOpenSourceLive';
+import OpenSourceInteractive from '@/components/sections/OpenSourceInteractive';
+
+const IMPACT_HIGHLIGHTS = [
+  { label: 'PRs Reviewed', value: '100+', note: 'EWoC 2026 Project Admin' },
+  { label: 'Contributors Mentored', value: '50+', note: 'Code quality & Git workflows' },
+  { label: 'Admin Rankings', value: 'Top 5 & 6', note: 'ECSoC & EWoC 2026' },
+  { label: 'Open-Source Programs', value: '3', note: 'GSSoC · EWoC · ECSoC' },
+];
 
 export default function OpenSource() {
   const github = profileMetadata.socials.find((item) => item.platform === 'github');
-  const contributionEntries = openSource.filter((item) => item.type === 'contribution');
   const verifiedRecognitions = openSource.filter(
     (item) => item.type !== 'contribution' || !item.title.toLowerCase().includes('todo'),
   );
 
   return (
-    <section id="open-source" className="section-anchor section-block" aria-label="Contributions and recognition">
+    <section
+      id="open-source"
+      className="section-anchor section-block"
+      aria-label="Contributions and recognition"
+    >
       <div className="editorial-container">
         <Reveal as="header" y={MOTION.ySmall} amount={0.2}>
-          <p className="section-overline">05 / Open Source</p>
-          <RevealText as="h2" text="Contributions & recognition" className="section-title" />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="section-overline">05 / Open Source</p>
+              <RevealText as="h2" text="Contributions & recognition" className="section-title" />
+            </div>
+            <Link
+              href="/Awards"
+              className="meta-text editorial-link inline-flex items-center gap-1.5"
+            >
+              Certificates &amp; archive
+              <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
+            </Link>
+          </div>
         </Reveal>
 
+        {/* Verified program impact strip */}
+        <div className="mt-10 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {IMPACT_HIGHLIGHTS.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className="border border-[var(--border)] bg-[color:color-mix(in_srgb,var(--surface)_28%,transparent)] p-4"
+            >
+              <p className="meta-text uppercase tracking-[0.12em]">
+                <span className="mr-2 text-[var(--accent)]">0{idx + 1}</span>
+                {stat.label}
+              </p>
+              <p className="mt-2 text-[1.75rem] font-semibold tracking-[-0.03em] leading-none text-[var(--text-primary)]">
+                {stat.value}
+              </p>
+              <p className="mt-2 meta-text text-[var(--text-muted)]">{stat.note}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Interactive GitHub contribution heatmap */}
         <Reveal
           as="div"
           y={MOTION.ySmall}
           delay={MOTION.stagger.group}
           className="mt-10 border-y border-[var(--border)] py-7"
         >
-          <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="meta-text uppercase tracking-[0.12em]">GitHub activity</p>
               <p className="mt-2 text-[1.0625rem] font-medium text-[var(--text-primary)]">
@@ -36,7 +79,7 @@ export default function OpenSource() {
             </div>
             {github ? (
               <a
-                href={`${github.url}?tab=overview&from=2026-01-01&to=2026-12-31`}
+                href={github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="meta-text editorial-link inline-flex items-center gap-1.5"
@@ -47,20 +90,13 @@ export default function OpenSource() {
             ) : null}
           </div>
 
-          <div className="mt-6 overflow-x-auto">
-            <GitHubCalendar username="csxark" />
-          </div>
-          <p className="meta-text mt-4 text-[var(--text-muted)]">
-            Less
-            <span className="mx-1 inline-block h-2.5 w-2.5 rounded-[2px] border border-[var(--border)] bg-[#1e1e1f]" aria-hidden />
-            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#c6e48b]" aria-hidden />
-            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#7bc96f]" aria-hidden />
-            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#239a3b]" aria-hidden />
-            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#196127]" aria-hidden />
-            More
-          </p>
+          <GitHubCalendar username="csxark" />
         </Reveal>
 
+        {/* Live GitHub stats, languages, maintained repositories & recent PRs */}
+        <GitHubOpenSourceLive username="csxark" />
+
+        {/* Programs & roles grid */}
         <div className="mt-12 grid gap-12 border-t border-[var(--border)] pt-10 md:grid-cols-[minmax(220px,0.82fr)_minmax(0,1.18fr)] md:gap-14 lg:gap-16">
           <Reveal as="aside" y={MOTION.ySmall} delay={MOTION.stagger.group} className="md:pr-2">
             <p className="text-[clamp(1.25rem,1.1rem+1vw,1.875rem)] font-medium leading-[1.2] tracking-[-0.03em] text-[var(--text-primary)] text-balance">
@@ -103,48 +139,7 @@ export default function OpenSource() {
             </div>
           </Reveal>
 
-          <div className="min-w-0 border-t border-[var(--border)] md:border-t-0">
-            {contributionEntries.map((item, index) => {
-              const isTodo = item.title.toLowerCase().includes('todo') || item.description.toLowerCase().includes('todo');
-              return (
-                <Reveal
-                  key={item.id}
-                  as="article"
-                  y={MOTION.ySmall}
-                  delay={Math.min(index, 4) * MOTION.stagger.group}
-                  className="grid gap-3 border-b border-[var(--border)] py-6 first:border-t first:border-[var(--border)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8 md:first:border-t-0"
-                >
-                  <div className="min-w-0">
-                    <h3 className="text-[1.0625rem] font-semibold leading-[1.25] tracking-[-0.018em] text-[var(--text-primary)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 max-w-[46rem] text-[0.9375rem] leading-[1.72] text-[var(--text-muted)]">
-                      {item.description}
-                    </p>
-                    {item.url ? (
-                      item.url.startsWith('/') ? (
-                        <Link href={item.url} className="meta-text editorial-link mt-3 inline-flex items-center gap-1.5">
-                          {isTodo ? 'Reference (if available)' : 'Reference'}
-                          <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
-                        </Link>
-                      ) : (
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="meta-text editorial-link mt-3 inline-flex items-center gap-1.5"
-                        >
-                          {isTodo ? 'Reference (if available)' : 'Reference'}
-                          <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
-                        </a>
-                      )
-                    ) : null}
-                  </div>
-                  <p className="meta-text shrink-0 sm:text-right">{item.period}</p>
-                </Reveal>
-              );
-            })}
-          </div>
+          <OpenSourceInteractive items={openSource} />
         </div>
       </div>
     </section>
