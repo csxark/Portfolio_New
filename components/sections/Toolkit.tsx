@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { motion } from 'framer-motion';
 import Reveal from '@/components/ui/Reveal';
@@ -83,8 +83,8 @@ const BRAND_COLORS: Record<string, string> = {
   C: '#A8B9CC',
   'Power BI': '#F2C811',
   NumPy: '#4DABCF',
-  Pandas: '#150458',
-  Matplotlib: '#11557C',
+  Pandas: '#6E7BF2',
+  Matplotlib: '#3B9ED8',
   'scikit-learn': '#F7931E',
   'Google Colab': '#F9AB00',
 };
@@ -262,7 +262,7 @@ export default function Toolkit() {
                           {number}
                         </span>
                         <h3
-                          className="text-[clamp(1.125rem,1rem+0.35vw,1.4375rem)] font-medium text-[var(--text-primary)] leading-1.25 tracking-tight"
+                          className="text-[clamp(1.125rem,1rem+0.35vw,1.4375rem)] font-medium text-[var(--text-primary)] leading-[1.25] tracking-tight"
                         >
                           {group.title}
                         </h3>

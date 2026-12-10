@@ -1,4 +1,4 @@
-﻿import './globals.css';
+import './globals.css';
 import type { Metadata } from 'next';
 import { Geist, IBM_Plex_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/lib/theme-context';
@@ -43,7 +43,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="antialiased bg-transparent text-[var(--text-primary)]">
+      <body suppressHydrationWarning className="antialiased bg-transparent text-[var(--text-primary)]">
         <ThemeProvider>
           <Background />
           <div className="relative z-0">{children}</div>

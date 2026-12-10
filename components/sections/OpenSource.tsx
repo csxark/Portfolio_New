@@ -52,7 +52,7 @@ export default function OpenSource() {
           </div>
           <p className="meta-text mt-4 text-[var(--text-muted)]">
             Less
-            <span className="mx-1 inline-block h-2.5 w-2.5 rounded-[2px] bg-black" aria-hidden />
+            <span className="mx-1 inline-block h-2.5 w-2.5 rounded-[2px] border border-[var(--border)] bg-[#1e1e1f]" aria-hidden />
             <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#c6e48b]" aria-hidden />
             <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#7bc96f]" aria-hidden />
             <span className="mr-3 inline-block h-2.5 w-2.5 rounded-[2px] bg-[#239a3b]" aria-hidden />

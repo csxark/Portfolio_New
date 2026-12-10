@@ -9,7 +9,6 @@ import {
   EASE_OUT_QUART,
   MOTION,
   staggerContainer,
-  staggerItem,
   viewportOnce,
 } from '@/lib/motion';
 import type { Project } from '@/types';
@@ -58,7 +57,7 @@ function ProjectVisual({ project, className }: { project: Project; className?: s
     return (
       <div
         className={cn(
-          'relative overflow-hidden border border-[var(--border)] rounded-[1px] bg-[color:color-mix(in_srgb,var(--surface)_72%,transparent)] group',
+          'relative overflow-hidden bg-[color:color-mix(in_srgb,var(--surface)_72%,transparent)] group',
           className,
         )}
       >
@@ -76,12 +75,12 @@ function ProjectVisual({ project, className }: { project: Project; className?: s
   return (
     <div
       className={cn(
-        'flex h-full flex-col justify-between overflow-hidden border border-[var(--border)] rounded-[1px] bg-[color:color-mix(in_srgb,var(--surface)_72%,transparent)] group p-5 md:p-6',
+        'flex h-full flex-col justify-between overflow-hidden bg-[color:color-mix(in_srgb,var(--surface)_72%,transparent)] group p-5 md:p-6',
         className,
       )}
     >
       <div className="meta-text uppercase tracking-[0.14em]">{project.category}</div>
-      <div className="mt-2 flex items-baseline gap-1">
+      <div className="mt-2 flex items-baseline gap-2">
         <span className="meta-text">{project.year}</span>
         {project.status && (
           <span
@@ -147,12 +146,12 @@ export default function ProjectCard({ project, index, align, featured }: Project
       as="article"
       delay={delay}
       y={MOTION.ySmall}
-      className="group group-hover:border-[color:color-mix(in_srgb,var(--accent)_35%,transparent)] transition-colors duration-500"
+      className="group"
     >
       {featured ? (
-        <div className="grid gap-0 border border-[var(--border)] rounded-[1px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12">
+        <div className="grid gap-0 border border-[var(--border)] rounded-[1px] transition-colors duration-500 group-hover:border-[color:color-mix(in_srgb,var(--accent)_35%,transparent)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="border-b border-[var(--border)] md:border-b-0 md:border-r">
-            <ProjectVisual project={project} className="min-h-[30rem] md:min-h-[44rem]" />
+            <ProjectVisual project={project} className="min-h-[24rem] md:min-h-[38rem] h-full" />
           </div>
           <div className="flex flex-col justify-between p-6 md:p-10">
             <div>
@@ -162,7 +161,7 @@ export default function ProjectCard({ project, index, align, featured }: Project
                 <span className="meta-text">{project.year}</span>
               </div>
               <h3 className="mt-5 project-title">{project.title}</h3>
-              <p className="mt-6 max-w-72 body-lead">{project.description}</p>
+              <p className="mt-6 max-w-[38rem] body-lead">{project.description}</p>
             </div>
             <div className="mt-10 border-t border-[var(--border)] pt-6">
               <ProjectStack stack={project.stack} />
@@ -184,35 +183,35 @@ export default function ProjectCard({ project, index, align, featured }: Project
       ) : (
         <div
           className={cn(
-            'grid items-start gap-y-6 border border-[var(--border)] rounded-[1px] bg-transparent grid-cols-[1fr]',
-            'md:grid-cols-12 md:gap-10',
+            'grid items-stretch gap-0 border border-[var(--border)] rounded-[1px] bg-transparent grid-cols-1 transition-colors duration-500 group-hover:border-[color:color-mix(in_srgb,var(--accent)_35%,transparent)]',
+            'md:grid-cols-2',
           )}
         >
           <div
             className={cn(
-              'min-w-0',
-              align === 'right' ? 'md:order-1 md:col-span-6' : 'md:order-2 md:col-span-6',
+              'min-w-0 border-b border-[var(--border)] md:border-b-0',
+              align === 'right' ? 'md:order-1 md:border-r' : 'md:order-2 md:border-l',
             )}
           >
-            <ProjectVisual project={project} className="min-h-[24rem] md:min-h-[32rem]" />
+            <ProjectVisual project={project} className="min-h-[20rem] md:min-h-[30rem] h-full" />
           </div>
           <div
             className={cn(
-              'min-w-0 flex flex-col justify-center px-5 sm:px-6',
-              align === 'left' ? 'md:order-1 md:col-span-5' : 'md:order-2 md:col-span-5',
+              'min-w-0 flex flex-col justify-between p-6 md:p-10',
+              align === 'left' ? 'md:order-1' : 'md:order-2',
             )}
           >
-            <p className="meta-text uppercase tracking-[0.12em]">{`0${index + 1}.`}</p>
-            <div className="mt-2 flex flex-wrap items-baseline gap-2">
-              <span className="meta-text">{project.category}</span>
-              <span className="meta-text">{project.year}</span>
+            <div>
+              <p className="meta-text uppercase tracking-[0.12em]">{`${String(index + 1).padStart(2, '0')}.`}</p>
+              <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                <span className="meta-text">{project.category}</span>
+                <span className="meta-text">{project.year}</span>
+              </div>
+              <h3 className="mt-5 project-title">{project.title}</h3>
+              <p className="mt-6 max-w-[38rem] body-lead">{project.description}</p>
             </div>
-            <h3 className="mt-5 project-title">{project.title}</h3>
-            <p className="mt-6 max-w-72 body-lead">{project.description}</p>
-            <div className="mt-8">
+            <div className="mt-10 border-t border-[var(--border)] pt-6">
               <ProjectStack stack={project.stack} />
-            </div>
-            <div className="mt-auto pt-6 border-t border-[var(--border)]">
               <Links project={project} />
             </div>
           </div>

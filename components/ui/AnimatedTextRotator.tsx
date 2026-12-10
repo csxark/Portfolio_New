@@ -78,6 +78,7 @@ export default function AnimatedTextRotator({
   const enterTotal = maxRank * stagger * 0.4 + duration * 0.5 + maxRank * stagger;
 
   useEffect(() => {
+    if (reduce) return;
     startTimeRef.current = performance.now();
     const tick = (now: number) => {
       const e = (now - startTimeRef.current!) / 1000;
@@ -87,14 +88,17 @@ export default function AnimatedTextRotator({
       }
     };
     rafRef.current = requestAnimationFrame(tick);
-  }, [enterTotal]);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, [enterTotal, reduce]);
 
   if (!mounted || reduce || pieces.length === 0) {
     return createElement(Tag, { className }, text);
   }
 
   return (
-    <Tag className={cn(className)} style={{ display: 'inline-flex', whiteSpace: 'pre' }}>
+    <Tag className={cn(className)} style={{ display: 'inline-flex', flexWrap: 'wrap', whiteSpace: 'pre' }}>
       <span className="sr-only">{text}</span>
       {pieces.map((piece, index) => {
         const start = ranks[index] * stagger * 0.4;

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import AnimatedTextRotator from '@/components/ui/AnimatedTextRotator';
 import ActivityBadge from '@/components/ui/ActivityBadge';
@@ -47,7 +47,7 @@ export default function Hero() {
           </Reveal>
           <Reveal delay={0.5}>
             <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <button type="button" onClick={() => go('projects')} className="border border-[var(--text-primary)] bg-[var(--text-primary)] px-5 py-2.5 text-[0.8125rem] font-medium text-[var(--bg-base)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] hover:text-white">
+              <button type="button" onClick={() => go('projects')} className="border border-[var(--text-primary)] bg-[var(--text-primary)] px-5 py-2.5 text-[0.8125rem] font-medium text-[var(--bg-base)] transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] hover:text-[var(--bg-base)]">
                 Selected work
               </button>
               <button type="button" onClick={() => go('contact')} className="meta-text editorial-link !text-[var(--text-primary)]">
@@ -58,22 +58,22 @@ export default function Hero() {
         </div>
 
         <Reveal delay={0.15}>
-          <dl className="mt-12 grid gap-y-4 border-t border-[var(--border)] pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
-            <div className="rule-row">
+          <dl className="mt-12 grid gap-y-6 gap-x-8 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border-t border-[var(--border)] pt-4 flex flex-col gap-1.5">
               <dt className="meta-text uppercase tracking-[0.12em]">Location</dt>
-              <dd className="text-[var(--text-primary)]">{profileMetadata.location}</dd>
+              <dd className="text-[var(--text-primary)] text-[0.9375rem] leading-[1.5]">{profileMetadata.location}</dd>
             </div>
-            <div className="rule-row">
+            <div className="border-t border-[var(--border)] pt-4 flex flex-col gap-1.5">
               <dt className="meta-text uppercase tracking-[0.12em]">Current focus</dt>
-              <dd className="text-[var(--text-primary)]">{focus}</dd>
+              <dd className="text-[var(--text-primary)] text-[0.9375rem] leading-[1.5]">{focus}</dd>
             </div>
-            <div className="rule-row">
+            <div className="border-t border-[var(--border)] pt-4 flex flex-col gap-1.5">
               <dt className="meta-text uppercase tracking-[0.12em]">Stack / specialization</dt>
-              <dd className="text-[var(--text-primary)]">{stack}</dd>
+              <dd className="text-[var(--text-primary)] text-[0.9375rem] leading-[1.5]">{stack}</dd>
             </div>
-            <div className="rule-row">
+            <div className="border-t border-[var(--border)] pt-4 flex flex-col gap-1.5">
               <dt className="meta-text uppercase tracking-[0.12em]">Availability</dt>
-              <dd className="text-[var(--text-primary)]">{profileMetadata.availability}</dd>
+              <dd className="text-[var(--text-primary)] text-[0.9375rem] leading-[1.5]">{profileMetadata.availability}</dd>
             </div>
           </dl>
         </Reveal>

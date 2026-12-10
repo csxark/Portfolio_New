@@ -18,16 +18,16 @@ export default function WhyWorkWithMe() {
           <p className="section-intro">What to expect when collaborating on a project, stated plainly.</p>
         </Reveal>
 
-        <ol className="mt-16">
+        <ol className="mt-12 border-t border-[var(--border)]">
           {whyWorkWithMe.map((item, index) => {
             const number = String(index + 1).padStart(2, '0');
             return (
-              <li key={item.id}>
+              <li key={item.id} className="border-b border-[var(--border)] py-10 last:border-b-0 md:py-12">
                 <Reveal delay={index * 0.05} amount={0.2}>
                   <motion.article
                     whileHover={reduce ? undefined : { x: 4 }}
                     transition={{ duration: 0.25, ease: 'easeOut' }}
-                    className="grid grid-cols-[64px_1fr] items-start gap-x-4 border-b border-[var(--border)] pb-10 last:border-b-0 md:grid-cols-[90px_1fr] md:gap-x-8 md:pb-12"
+                    className="grid grid-cols-[64px_1fr] items-start gap-x-4 md:grid-cols-[90px_1fr] md:gap-x-8"
                   >
                     <span className="meta-text shrink-0 tabular-nums text-right text-[var(--text-muted)]">
                       {number}

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import dynamic from 'next/dynamic';
 import { memo, useEffect, useMemo, useState } from 'react';
@@ -36,11 +36,15 @@ function BackgroundImpl() {
     if (typeof window === 'undefined') return fallback;
 
     const styles = window.getComputedStyle(document.documentElement);
+    const resolveColor = (prop: string, fb: string) => {
+      const val = styles.getPropertyValue(prop).trim();
+      return val && !val.startsWith('var(') ? val : fb;
+    };
     return {
       ...fallback,
-      color1: styles.getPropertyValue('--shader-color-1').trim() || fallback.color1,
-      color2: styles.getPropertyValue('--shader-color-2').trim() || fallback.color2,
-      color3: styles.getPropertyValue('--shader-color-3').trim() || fallback.color3,
+      color1: resolveColor('--shader-color-1', fallback.color1),
+      color2: resolveColor('--shader-color-2', fallback.color2),
+      color3: resolveColor('--shader-color-3', fallback.color3),
     };
   }, [theme]);
 
@@ -67,7 +71,7 @@ function BackgroundImpl() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 min-h-[100lvh] w-screen overflow-hidden bg-[var(--bg-base)]"
+      className="pointer-events-none fixed inset-0 -z-10 min-h-[100lvh] overflow-hidden bg-[var(--bg-base)]"
     >
       {/* Layer 1: static theme-aware base + subtle fallback glows (always present) */}
       <div

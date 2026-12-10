@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { motion } from 'framer-motion';
 import Reveal from '@/components/ui/Reveal';
@@ -53,18 +53,20 @@ export default function About() {
                 </p>
               </Reveal>
 
-              <Reveal delay={0.07} y={10}>
+              <Reveal delay={0.07} y={10} className="mt-8">
                 <p className="meta-text mb-3 block uppercase tracking-[0.12em] text-[var(--text-primary)]">
                   Interests
                 </p>
                 <ul className="flex flex-wrap gap-2.5">
                   {interests.map((item, index) => (
-                    <Reveal key={item} delay={index * 0.05} y={6}>
-                      <li
-                        className="border border-[var(--border)] px-3 py-1 rounded text-sm leading-none text-[var(--text-secondary)]"
-                      >
-                        {item}
-                      </li>
+                    <Reveal
+                      key={item}
+                      as="li"
+                      delay={index * 0.05}
+                      y={6}
+                      className="border border-[var(--border)] px-3 py-1 rounded text-sm leading-none text-[var(--text-secondary)]"
+                    >
+                      {item}
                     </Reveal>
                   ))}
                 </ul>
