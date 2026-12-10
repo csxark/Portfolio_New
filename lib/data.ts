@@ -88,9 +88,9 @@ export const projects: Project[] = [
 
 export const toolkit: ToolkitCategory[] = [
   { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Framer Motion', 'Tailwind CSS'] },
-  { title: 'Backend', items: ['Node.js', 'FastAPI', 'Supabase', 'Prisma', 'Drizzle', 'PostgreSQL'] },
-  { title: 'Databases', items: ['PostgreSQL', 'Appwrite', 'Pinecone', 'Neo4j'] },
-  { title: 'AI / ML', items: ['LangChain', 'LangGraph', 'RAG Pipelines', 'XGBoost', 'TensorFlow', 'Neo4j'] },
+  { title: 'Backend', items: ['Node.js', 'FastAPI', 'Express.js', 'Supabase', 'Prisma', 'Drizzle', 'PostgreSQL'] },
+  { title: 'Databases', items: ['PostgreSQL', 'Neon Postgres', 'Appwrite', 'Pinecone', 'Neo4j'] },
+  { title: 'AI / ML', items: ['PyTorch', 'LangChain', 'LangGraph', 'RAG Pipelines', 'XGBoost', 'TensorFlow', 'Neo4j'] },
   { title: 'DevOps / Cloud', items: ['Vercel', 'Docker', 'GitHub Actions', 'Git', 'GitHub'] },
   { title: 'Languages', items: ['JavaScript', 'Python', 'TypeScript', 'C'] },
   { title: 'Data & Analytics', items: ['Power BI', 'NumPy', 'Pandas', 'Matplotlib', 'scikit-learn', 'Google Colab'] },

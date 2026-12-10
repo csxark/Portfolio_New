@@ -13,11 +13,14 @@ import {
   SiFramer,
   SiNodedotjs,
   SiFastapi,
+  SiExpress,
   SiPostgresql,
+  SiNeon,
   SiPrisma,
   SiDrizzle,
   SiSupabase,
   SiAppwrite,
+  SiPytorch,
   SiLangchain,
   SiLanggraph,
   SiTensorflow,
@@ -69,13 +72,16 @@ const BRAND_COLORS: Record<string, string> = {
   'Framer Motion': '#F24E1E',
   'Node.js': '#339933',
   FastAPI: '#009688',
+  'Express.js': 'var(--text-primary)',
   PostgreSQL: '#336791',
+  'Neon Postgres': '#00D18C',
   Prisma: '#5A67D8',
   Drizzle: '#C5F74F',
   Supabase: '#3ECF8E',
   Appwrite: '#FD366E',
   Pinecone: '#00A98F',
   Neo4j: '#018BFF',
+  PyTorch: '#EE4C2C',
   LangChain: '#1C42E8',
   LangGraph: '#6C5CE7',
   'RAG Pipelines': '#8B5CF6',
@@ -107,13 +113,16 @@ const LOGO_ICONS: Record<string, TechIcon> = {
   'Framer Motion': SiFramer,
   'Node.js': SiNodedotjs,
   FastAPI: SiFastapi,
+  'Express.js': SiExpress,
   PostgreSQL: SiPostgresql,
+  'Neon Postgres': SiNeon,
   Prisma: SiPrisma,
   Drizzle: SiDrizzle,
   Supabase: SiSupabase,
   Appwrite: SiAppwrite,
   Pinecone: Database,
   Neo4j: SiNeo4J,
+  PyTorch: SiPytorch,
   LangChain: SiLangchain,
   LangGraph: SiLanggraph,
   'RAG Pipelines': BrainCircuit,
@@ -167,7 +176,7 @@ const SPHERE_POSITIONS = techLogos.map((_, index) =>
   spherePosition(index, techLogos.length),
 );
 
-const SPHERE_RADIUS_CQW = 38;
+const SPHERE_RADIUS_CQW = 37;
 
 function TechTile({
   tech,
@@ -211,15 +220,14 @@ function TechTile({
           }}
           whileHover={{ scale: 1.12 }}
           title={tech.label}
-          className="group flex h-12 w-12 flex-col items-center justify-center gap-1 rounded-xl border border-[var(--border-strong)]/70 bg-[var(--surface)]/90 px-1 text-center shadow-[0_12px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-md transition-colors hover:border-[var(--accent)]/60 hover:bg-[var(--surface)] sm:h-14 sm:w-14"
+          className="group flex h-[clamp(2.5rem,12.2cqw,3.875rem)] w-[clamp(2.5rem,12.2cqw,3.875rem)] flex-col items-center justify-center gap-0.5 rounded-xl border border-[var(--border-strong)]/70 bg-[var(--surface)]/90 px-1 text-center shadow-[0_12px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-md transition-colors hover:border-[var(--accent)]/60 hover:bg-[var(--surface)]"
         >
           <tech.Icon
-            size={20}
             color={tech.color ?? 'var(--text-primary)'}
             aria-hidden="true"
-            className="shrink-0 transition-transform duration-300 group-hover:scale-110"
+            className="h-[clamp(1rem,4.5cqw,1.45rem)] w-[clamp(1rem,4.5cqw,1.45rem)] shrink-0 transition-transform duration-300 group-hover:scale-110"
           />
-          <span className="max-w-full truncate text-[0.5625rem] font-medium leading-tight text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+          <span className="max-w-full truncate text-[clamp(0.45rem,1.9cqw,0.625rem)] font-medium leading-tight text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
             {tech.label}
           </span>
         </motion.div>
@@ -299,16 +307,16 @@ export default function Toolkit() {
 
               <aside
                 aria-label="Technology stack"
-                className="relative isolate md:sticky md:top-24 md:self-start"
+                className="relative isolate flex items-center justify-center md:sticky md:top-24 md:self-start"
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-[var(--accent-soft)] opacity-70 blur-3xl"
+                  className="pointer-events-none absolute right-0 -top-12 -z-10 h-[clamp(11rem,45vw,18rem)] w-[clamp(11rem,45vw,18rem)] rounded-full bg-[var(--accent-soft)] opacity-70 blur-3xl md:-right-10 md:-top-16"
                 />
                 <div
                   role="group"
                   aria-label="Technology logos arranged in a rotating sphere"
-                  className="relative mx-auto aspect-square w-full max-w-[430px] [perspective:900px]"
+                  className="relative mx-auto aspect-square w-full max-w-[min(88vw,360px)] sm:max-w-[min(80vw,440px)] md:max-w-[min(100%,64vh,500px)] lg:max-w-[min(100%,68vh,580px)] [perspective:1050px]"
                   style={{ containerType: 'inline-size' }}
                 >
                   <div
