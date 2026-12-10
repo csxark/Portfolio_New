@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { navItems } from '@/lib/data';
 import { SquigglyUnderline } from '@/components/ui/squiggly-underline';
+import { RandomLetterSwap } from '@/components/ui/random-letter-swap';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 import { useTheme } from '@/hooks/useTheme';
 
@@ -108,6 +109,13 @@ export default function Nav() {
                   onNavigate(item.href, item.id);
                 }
               }}
+              renderLabel={(item) => (
+                <RandomLetterSwap
+                  label={item.name}
+                  staggerDuration={0.025}
+                  transition={{ duration: 0.6, type: 'spring' }}
+                />
+              )}
               className="gap-5"
               itemClassName="meta-text !leading-5"
               strokeColor="var(--accent)"

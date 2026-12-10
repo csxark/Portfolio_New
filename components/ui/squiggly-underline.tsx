@@ -16,6 +16,7 @@ interface SquigglyUnderlineProps {
   items?: SquigglyNavItem[];
   activeId?: string;
   onItemSelect?: (item: SquigglyNavItem) => void;
+  renderLabel?: (item: SquigglyNavItem, isSelected: boolean) => React.ReactNode;
   className?: string;
   itemClassName?: string;
   strokeColor?: string;
@@ -32,6 +33,7 @@ export const SquigglyUnderline = ({
   items,
   activeId,
   onItemSelect,
+  renderLabel,
   className,
   itemClassName,
   strokeColor = 'var(--accent)',
@@ -107,7 +109,7 @@ export const SquigglyUnderline = ({
               className={linkClasses}
               aria-current={isSelected ? 'page' : undefined}
             >
-              {item.name}
+              {renderLabel ? renderLabel(item, isSelected) : item.name}
               {underline}
             </Link>
           );
@@ -125,7 +127,7 @@ export const SquigglyUnderline = ({
             className={linkClasses}
             aria-current={isSelected ? 'page' : undefined}
           >
-            {item.name}
+            {renderLabel ? renderLabel(item, isSelected) : item.name}
             {underline}
           </a>
         );
