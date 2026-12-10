@@ -268,20 +268,17 @@ export const whyWorkWithMe: WhyWorkItem[] = [
   {
     id: 'clarity',
     statement: 'I build for clarity, maintainability, and reliability.',
-    detail:
-      'I prefer readable code, thoughtful architecture, and well-defined interfaces. Whether building a full-stack application or a developer tool, I focus on making systems understandable, testable, and easier to extend.',
+    detail: '',
   },
   {
     id: 'practical-ai',
     statement: 'I use AI where it solves real problems.',
-    detail:
-      'I explore LLMs, RAG pipelines, and agentic workflows to build useful product experiences. I care about retrieval quality, reliable outputs, latency, cost, and appropriate guardrails—not simply adding AI for the sake of it.',
+    detail: '',
   },
   {
     id: 'iterative',
     statement: 'I learn by building, testing, and iterating.',
-    detail:
-      'I turn ideas and technical concepts into working projects, then improve them through experimentation, debugging, evaluation, and performance testing. I believe practical implementation is an important part of becoming a better engineer.',
+    detail: '',
   },
   {
     id: 'open-source',
