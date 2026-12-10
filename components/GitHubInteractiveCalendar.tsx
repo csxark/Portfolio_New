@@ -25,11 +25,11 @@ const ACCENT_DARK_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
 };
 
 const ACCENT_LIGHT_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: 'rgba(35, 61, 77, 0.10)',
-  1: 'rgba(196, 81, 10, 0.24)',
-  2: 'rgba(196, 81, 10, 0.46)',
-  3: 'rgba(196, 81, 10, 0.72)',
-  4: '#c4510a',
+  0: 'rgba(8, 145, 178, 0.10)',
+  1: '#a5f3fc',
+  2: '#22d3ee',
+  3: '#06b6d4',
+  4: '#0e7490',
 };
 
 const GITHUB_DARK_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {

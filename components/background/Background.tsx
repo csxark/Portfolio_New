@@ -13,8 +13,8 @@ import { DARK_PALETTE, LIGHT_PALETTE } from './ShaderLayer';
 const ShaderLayer = dynamic(() => import('./ShaderLayer'), { ssr: false });
 
 const DESKTOP_DENSITY = 1;
-const MOBILE_DENSITY = 0.6;
-const SHADER_SPEED = { dark: 0.04, light: 0.025 } as const;
+const MOBILE_DENSITY = 0.65;
+const SHADER_SPEED = { dark: 0.16, light: 0.16 } as const;
 
 /**
  * Fixed page background (adapted from Aditya-J/Aditya-J src/components/Background).
@@ -85,14 +85,15 @@ function BackgroundImpl() {
         }}
       />
 
-      {/* Layer 2: WebGL shader; color blending keeps dark pixels from becoming black patches in light mode. */}
+      {/* Layer 2: WebGL shader */}
       {webgl ? (
         <div
           key={theme}
           className="absolute inset-0 animate-[shader-fade_1.2s_ease-out_both]"
           style={{
             opacity: 'var(--shader-opacity)',
-            mixBlendMode: theme === 'light' ? 'color' : 'normal',
+            mixBlendMode: 'normal',
+            filter: theme === 'light' ? 'invert(1)' : undefined,
           }}
         >
           <ShaderErrorBoundary>

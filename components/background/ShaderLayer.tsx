@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect } from 'react';
 import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react';
@@ -28,17 +28,17 @@ export const DARK_PALETTE: ShaderPalette = {
   grain: 'on',
 };
 
-/** Light mode uses the same palette with the light-gray base kept visible. */
+/** Light mode: runs the exact dark-mode shader with complementary colors so CSS invert(1) yields pure #FFFFFF + grainy #00D5FF cyan. */
 export const LIGHT_PALETTE: ShaderPalette = {
-  color1: '#C4510A',
-  color2: '#233D4D',
-  color3: '#EAECF0',
-  brightness: 0.72,
-  reflection: 0.12,
-  uStrength: 0.2,
-  uDensity: 0.75,
-  lightType: '3d',
-  grain: 'off',
+  color1: '#FF2A00',
+  color2: '#3B1C08',
+  color3: '#000000',
+  brightness: 0.6,
+  reflection: 0.3,
+  uStrength: 0.3,
+  uDensity: 0.85,
+  lightType: 'env',
+  grain: 'on',
 };
 
 type Props = {
