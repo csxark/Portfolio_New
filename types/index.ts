@@ -26,6 +26,7 @@ export interface Project {
   githubUrl?: string | null;
   liveUrl?: string | null;
   image?: string;
+  previewMode?: 'iframe' | 'snapshot' | 'card';
   featured?: boolean;
   status?: string;
 }

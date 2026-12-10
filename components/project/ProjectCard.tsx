@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import Reveal from '@/components/ui/Reveal';
+import LiveProjectPreview from '@/components/project/LiveProjectPreview';
 import {
   EASE_OUT_QUART,
   MOTION,
@@ -52,6 +53,10 @@ function ProjectStack({ stack }: { stack: string[] }) {
   );
 }
 
+function isHttpUrl(url?: string | null): url is string {
+  return Boolean(url && /^https?:\/\//i.test(url));
+}
+
 function ProjectVisual({ project, className }: { project: Project; className?: string }) {
   if (project.image) {
     return (
@@ -69,6 +74,16 @@ function ProjectVisual({ project, className }: { project: Project; className?: s
           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.02]"
         />
       </div>
+    );
+  }
+
+  if (isHttpUrl(project.liveUrl) && project.previewMode !== 'card') {
+    return (
+      <LiveProjectPreview
+        project={project}
+        mode={project.previewMode === 'snapshot' ? 'snapshot' : 'iframe'}
+        className={className}
+      />
     );
   }
 
@@ -151,7 +166,7 @@ export default function ProjectCard({ project, index, align, featured }: Project
       {featured ? (
         <div className="grid gap-0 border border-[var(--border)] rounded-[1px] transition-colors duration-500 group-hover:border-[color:color-mix(in_srgb,var(--accent)_35%,transparent)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="border-b border-[var(--border)] md:border-b-0 md:border-r">
-            <ProjectVisual project={project} className="min-h-[24rem] md:min-h-[38rem] h-full" />
+            <ProjectVisual project={project} className="min-h-[22rem] md:min-h-[34rem] h-full" />
           </div>
           <div className="flex flex-col justify-between p-6 md:p-10">
             <div>
@@ -193,7 +208,7 @@ export default function ProjectCard({ project, index, align, featured }: Project
               align === 'right' ? 'md:order-1 md:border-r' : 'md:order-2 md:border-l',
             )}
           >
-            <ProjectVisual project={project} className="min-h-[20rem] md:min-h-[30rem] h-full" />
+            <ProjectVisual project={project} className="min-h-[20rem] md:min-h-[28rem] h-full" />
           </div>
           <div
             className={cn(

@@ -58,7 +58,7 @@ export const projects: Project[] = [
       'An AI-powered Ayurvedic wellness platform that pairs Dosha assessment with context-aware conversational assistance grounded in each user\u2019s Dosha profile, rather than relying on generic LLM responses.',
     stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'Supabase', 'Tailwind CSS', 'Vite', 'XGBoost', 'Google Gemini', 'Railway', 'shadcn/ui', 'Framer Motion'],
     githubUrl: 'https://github.com/csxark/VedicWell',
-    liveUrl: 'https://pbl-project-umber.vercel.app/',
+    liveUrl: 'https://vedicwell.xyz/',
   },
   {
     id: 'algoviz',
@@ -80,7 +80,9 @@ export const projects: Project[] = [
       'An open-source cryptography education platform organizing 218 registered algorithms\u2014classical, symmetric, asymmetric, and hash\u2014with step-by-step visual trace execution in browser Web Workers, plus an MDX docs module and curated resources library.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Framer Motion', 'Zustand', 'WebCrypto API', '@noble/hashes', '@noble/curves', 'next-mdx-remote', 'Pagefind'],
     githubUrl: 'https://github.com/csxark/CryptoViz',
-    liveUrl: 'https://crypto-viz-liart.vercel.app/',
+    liveUrl: 'https://www.cryptovizapp.xyz/',
+    // Target site sets X-Frame-Options: DENY and CSP frame-ancestors 'none'; use live homepage snapshot
+    previewMode: 'snapshot',
   },
 ];
 
