@@ -28,10 +28,10 @@ export const DARK_PALETTE: ShaderPalette = {
   grain: 'on',
 };
 
-/** Light mode: runs the exact dark-mode shader with complementary colors so CSS invert(1) yields pure #FFFFFF + grainy #00D5FF cyan. */
+/** Light mode: runs the exact dark-mode shader with complementary colors so CSS invert(1) yields pure #FFFFFF + grainy #00C7FF cyan. */
 export const LIGHT_PALETTE: ShaderPalette = {
-  color1: '#FF2A00',
-  color2: '#3B1C08',
+  color1: '#FF3800',
+  color2: '#23140A',
   color3: '#000000',
   brightness: 0.6,
   reflection: 0.3,

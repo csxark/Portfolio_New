@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePageVisible } from '@/hooks/usePageVisible';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -31,22 +31,7 @@ function BackgroundImpl() {
   const visible = usePageVisible();
   const reduced = useReducedMotion();
   const { theme } = useTheme();
-  const shaderPalette = useMemo(() => {
-    const fallback = theme === 'light' ? LIGHT_PALETTE : DARK_PALETTE;
-    if (typeof window === 'undefined') return fallback;
-
-    const styles = window.getComputedStyle(document.documentElement);
-    const resolveColor = (prop: string, fb: string) => {
-      const val = styles.getPropertyValue(prop).trim();
-      return val && !val.startsWith('var(') ? val : fb;
-    };
-    return {
-      ...fallback,
-      color1: resolveColor('--shader-color-1', fallback.color1),
-      color2: resolveColor('--shader-color-2', fallback.color2),
-      color3: resolveColor('--shader-color-3', fallback.color3),
-    };
-  }, [theme]);
+  const shaderPalette = theme === 'light' ? LIGHT_PALETTE : DARK_PALETTE;
 
   useEffect(() => {
     let cancelled = false;
@@ -88,7 +73,7 @@ function BackgroundImpl() {
       {/* Layer 2: WebGL shader */}
       {webgl ? (
         <div
-          key={theme}
+          key={`${theme}-${shaderPalette.color1}-${shaderPalette.color3}`}
           className="absolute inset-0 animate-[shader-fade_1.2s_ease-out_both]"
           style={{
             opacity: 'var(--shader-opacity)',
