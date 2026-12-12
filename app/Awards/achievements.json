@@ -104,5 +104,29 @@
     "type": "certification",
     "credentialId": "0361721a2a55de42a39e227566627b27",
     "verificationUrl": "https://academy.claude.com/verify/0361721a2a55de42a39e227566627b27"
+  },
+  {
+    "id": "cert-7",
+    "title": "AI Fluency for builders",
+    "organization": "Claude Academy",
+    "category": "Certifications",
+    "description": "Completed the AI Fluency for builders course by Claude Academy, focused on practical architecture, prompting, and building reliable AI-powered software.",
+    "date": "2026-12-11",
+    "image_url": "/images/certification/ai-fluency-for-builders.jpg",
+    "type": "certification",
+    "credentialId": "3626d8c5dffff8344b76aa48bcfb5765",
+    "verificationUrl": "https://academy.claude.com/verify/3626d8c5dffff8344b76aa48bcfb5765"
+  },
+  {
+    "id": "cert-8",
+    "title": "Introduction to evals",
+    "organization": "Claude Academy",
+    "category": "Certifications",
+    "description": "Completed the Introduction to evals course by Claude Academy, covering evaluation design, grading rubrics, and systematic quality testing for AI applications.",
+    "date": "2026-12-11",
+    "image_url": "/images/certification/introduction-to-evals.jpg",
+    "type": "certification",
+    "credentialId": "0629705f6f9ec26a0a5694842a02e872",
+    "verificationUrl": "https://academy.claude.com/verify/0629705f6f9ec26a0a5694842a02e872"
   }
 ]
