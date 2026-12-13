@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Geist, IBM_Plex_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/lib/theme-context';
 import { Background } from '@/components/background';
+import { Analytics } from '@vercel/analytics/next';
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -48,6 +49,7 @@ export default function RootLayout({
           <Background />
           <div className="relative z-0">{children}</div>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
